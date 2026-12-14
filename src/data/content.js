@@ -1252,7 +1252,7 @@ export const socials = [
     entity: 'person',
     icon: 'Linkedin',
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/dhatri-patel-426846322',
+    href: 'https://www.linkedin.com/in/dhatripatel-developer',
   },
   {
     icon: 'Instagram',

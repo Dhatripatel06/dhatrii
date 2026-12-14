@@ -1,11 +1,37 @@
-# Dhatri Patel — Portfolio
+# Dhatrii — Digital Solutions by Dhatri Patel
 
-Portfolio and lead site for **Dhatri Patel**, freelance Flutter & React
-developer based in Bhavnagar, Gujarat, India — building mobile apps, websites
-and MVPs for startups, growing businesses and local businesses, and remotely
-worldwide.
+Website of **Dhatrii**, an independent digital solutions practice founded and
+run by **Dhatri Patel**, based in Bhavnagar, Gujarat, India. It provides SEO,
+website development, custom software and web applications, Flutter mobile apps,
+AI integration, MVP development, ecommerce development and custom CRM & ERP
+software for startups and businesses in India and remotely worldwide.
 
 Live at **<https://www.dhatrii.me>** · dhatripatel67@gmail.com
+
+## Services
+
+- [SEO & Website Optimization](https://www.dhatrii.me/services/seo)
+- [Website Design & Development](https://www.dhatrii.me/services/website-development)
+- [Web Application Development](https://www.dhatrii.me/services/web-development)
+- [Custom Software Development](https://www.dhatrii.me/services/custom-software-development)
+- [Mobile App Development](https://www.dhatrii.me/services/mobile-app-development) (Flutter, Android and iOS)
+- [AI Integration & Automation](https://www.dhatrii.me/services/ai-integration)
+- [MVP & Startup Product Development](https://www.dhatrii.me/services/mvp-development)
+- [Ecommerce Development](https://www.dhatrii.me/services/ecommerce-development)
+- [Custom CRM & ERP Software](https://www.dhatrii.me/services/crm-erp-development)
+
+## Projects
+
+- [JobZee](https://www.dhatrii.me/projects/jobzee): full-stack hiring platform with real-time messaging
+- [One Stop Solution](https://www.dhatrii.me/projects/one-stop-solution): product catalogue with WhatsApp ordering
+- [AgreeCare](https://www.dhatrii.me/projects/agreecare): smart agriculture app in Flutter and Firebase
+- [MindHeal](https://www.dhatrii.me/projects/mindheal): mental wellness app with on-device AI
+- [LearnNova](https://www.dhatrii.me/projects/learnnova): e-learning platform in React
+- [Shiftly](https://www.dhatrii.me/projects/shiftly): offline-first shift management app
+
+Founder: [Dhatri Patel](https://www.dhatrii.me/about) · [LinkedIn](https://www.linkedin.com/in/dhatripatel-developer) · [Instagram](https://www.instagram.com/dhatrii.tech)
+
+## About this repository
 
 Built on the Next.js App Router, statically prerendered and deployed to Vercel.
 The home page carries the full pitch as one scroll; `/about`, `/services` and
@@ -38,7 +64,7 @@ src/
     layout.jsx        html shell, fonts, root metadata, page chrome
     page.jsx          the 13 home sections in render order + home JSON-LD
     about/page.jsx    /about — client-facing introduction
-    services/page.jsx /services — the four services in full
+    services/page.jsx /services — core services and links to every service page
     projects/         /projects index and /projects/[slug] case studies
     opengraph-image.js  1200x630 social card, generated at build time
     globals.css       base layer, .shell / .section rhythm, helpers
@@ -62,7 +88,7 @@ src/
       Testimonials.jsx  awards card with pixel score + dots
       Pricing.jsx       four fixed-scope package tabs + plan card
       FAQ.jsx           accordion
-      Contact.jsx       validated mailto form
+      Contact.jsx       validated enquiry form, posts to /api/contact
       Closing.jsx       Instagram card + "Why choose" panel
     ui/               shared primitives
       Reveal.jsx        fade-up on scroll into view
@@ -156,10 +182,10 @@ add a TXT record on `dhatrii.me` with the same token.
 
 ## Contact form
 
-No backend — validates, then hands a pre-filled message to the visitor's mail
-client via `mailto:`. Swap the `window.location.href = ...` line in
-[Contact.jsx](src/components/sections/Contact.jsx) for a `fetch()` when you add
-an endpoint.
+[Contact.jsx](src/components/sections/Contact.jsx) posts to
+[/api/contact](src/app/api/contact/route.js), which validates the enquiry and
+sends it by SMTP with Nodemailer. Credentials come from environment variables;
+[.env.example](.env.example) lists the names.
 
 ## Deploying to Vercel
 
