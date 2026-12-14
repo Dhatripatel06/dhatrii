@@ -17,6 +17,12 @@ export const profile = {
   portrait: '/images/portrait-illustration.png',
 }
 
+/* The one description of the business. The home FAQ, the Organization schema and
+   /llms.txt all read this string, so search engines and AI assistants meet the
+   same sentence wherever they find Dhatrii described. */
+export const brandSummary =
+  'Dhatrii is an independent digital solutions practice founded and run by Dhatri Patel, based in Bhavnagar, Gujarat, India. It provides SEO, website development, custom software and web applications, Flutter mobile apps, AI integration, MVP development, ecommerce development and custom CRM & ERP software for startups and businesses in India and remotely worldwide.'
+
 /* Every contact CTA on the page opens WhatsApp with this message already
    typed, so there is a single place to change the wording. */
 const WHATSAPP_MESSAGE = "Hi Dhatri! I found your portfolio and I'd like to talk about a project."
@@ -111,7 +117,7 @@ export const projectsIndex = {
   /* States what these are, so the set is not read as a client roster. */
   note: 'Products I designed and built end to end. Shiftly and One Stop Solution were client collaborations; the rest are personal, academic and hackathon projects, some built with collaborators.',
   meta: {
-    title: 'Projects — Flutter & React Case Studies | Dhatri Patel',
+    title: 'Projects — Flutter & React Case Studies | Dhatrii',
     description:
       'Six case studies from Dhatri Patel: Flutter apps, React web platforms and on-device AI, each taken from a blank repository to a working build.',
   },
@@ -668,6 +674,8 @@ export const services = {
   items: [
     {
       key: 'flutter',
+      /* Slug of the full page in service-pages.js. */
+      slug: 'mobile-app-development',
       /* Short label for the tab strip; `title` is the full service name. */
       label: 'Flutter Apps',
       badge: 'Android & iOS',
@@ -689,6 +697,7 @@ export const services = {
     },
     {
       key: 'web',
+      slug: 'web-development',
       label: 'Web Apps',
       badge: 'Web platforms',
       title: 'Web Development',
@@ -709,6 +718,7 @@ export const services = {
     },
     {
       key: 'design',
+      slug: 'website-development',
       label: 'Websites',
       badge: 'Design & build',
       title: 'Website Design',
@@ -729,6 +739,7 @@ export const services = {
     },
     {
       key: 'mvp',
+      slug: 'mvp-development',
       label: 'MVPs',
       badge: 'First version',
       title: 'MVP Development',
@@ -970,6 +981,22 @@ export const faqs = {
   footerCta: { label: 'Contact me', href: whatsappHref },
   items: [
     {
+      q: 'What is Dhatrii?',
+      a: brandSummary,
+    },
+    {
+      q: 'Who founded Dhatrii?',
+      a: 'Dhatri Patel founded Dhatrii and leads every project directly. The person you brief is the person building it, with specialist collaborators brought in when a project needs additional expertise.',
+    },
+    {
+      q: 'Which businesses does Dhatrii work with?',
+      a: 'Three kinds come up most often: startups that need a first version built and shipped, growing businesses that have outgrown spreadsheets and manual processes, and local businesses in Bhavnagar, Rajkot and Ahmedabad that need a website customers can find and contact them from.',
+    },
+    {
+      q: 'How do I start a project with Dhatrii?',
+      a: `Send a message through the contact form on this page, on WhatsApp, or to ${profile.email}. The first conversation is free. After it you get the scope, timeline and a fixed price in writing, and nothing begins until you approve them.`,
+    },
+    {
       q: 'How long does a typical project take?',
       a: 'A business website runs about two weeks. A web app or MVP is usually five to six weeks, and a full Flutter app six to ten weeks, depending on screens and integrations. You get a firm timeline in writing before we start.',
     },
@@ -1199,7 +1226,7 @@ export const servicesPage = {
   eyebrow: 'Services',
   titleLight: 'What I can',
   titleBold: 'build for you',
-  lede: 'Four fixed-scope services, each with a realistic timeline and a clear list of what lands. Every project starts the same way — a conversation about what you actually need.',
+  lede: 'Four core services, each with a realistic timeline and a clear list of what lands, and a page for every other kind of work Dhatrii takes on. Every project starts the same way — a conversation about what you actually need.',
   labels: {
     forWho: 'Who it is for',
     deliverables: 'What you get',
@@ -1210,12 +1237,27 @@ export const servicesPage = {
   note: 'Not sure which one fits? Describe the problem and I will tell you which of these it is — or that you do not need me at all.',
 }
 
+/* `entity` says whose profile each one is. GitHub and LinkedIn are Dhatri's
+   personal accounts; the Instagram handle is the Dhatrii brand. The structured
+   data needs that distinction — claiming one profile for both would tell a
+   search engine the person and the business are the same thing. */
 export const socials = [
-  { icon: 'Github', label: 'GitHub', href: 'https://github.com/Dhatripatel06' },
   {
+    icon: 'Github',
+    label: 'GitHub',
+    entity: 'person',
+    href: 'https://github.com/Dhatripatel06',
+  },
+  {
+    entity: 'person',
     icon: 'Linkedin',
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/dhatri-patel-426846322',
   },
-  { icon: 'Instagram', label: 'Instagram', href: 'https://www.instagram.com/dhatrii.tech' },
+  {
+    icon: 'Instagram',
+    label: 'Instagram',
+    entity: 'brand',
+    href: 'https://www.instagram.com/dhatrii.tech',
+  },
 ]

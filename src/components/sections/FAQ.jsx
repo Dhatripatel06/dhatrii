@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useId } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Plus, ArrowRight } from 'lucide-react'
 import { faqs } from '@/data/content'
 import TwoTone from '@/components/ui/TwoTone'
@@ -62,25 +62,24 @@ export default function FAQ() {
                     </button>
                   </h3>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        key="panel"
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={buttonId}
-                        initial={reduce ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={reduce ? { height: 'auto', opacity: 0 } : { height: 0, opacity: 0 }}
-                        transition={
-                          reduce ? { duration: 0 } : { ...SPRING_ACCORDION, opacity: { duration: 0.25 } }
-                        }
-                        className="overflow-hidden"
-                      >
-                        <p className="px-6 pb-6 text-pretty text-muted sm:px-8 sm:pb-7">{item.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* Closed panels stay mounted at zero height, so every answer
+                      is in the served HTML and the FAQPage markup never claims
+                      text the page does not carry. `inert` keeps a closed
+                      answer away from keyboards and screen readers. */}
+                  <motion.div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    inert={!isOpen}
+                    initial={false}
+                    animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+                    transition={
+                      reduce ? { duration: 0 } : { ...SPRING_ACCORDION, opacity: { duration: 0.25 } }
+                    }
+                    className="overflow-hidden"
+                  >
+                    <p className="px-6 pb-6 text-pretty text-muted sm:px-8 sm:pb-7">{item.a}</p>
+                  </motion.div>
                 </div>
               </Reveal>
             )

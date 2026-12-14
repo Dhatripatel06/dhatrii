@@ -15,34 +15,41 @@ import { servicePages } from '@/data/service-pages'
  * emits. Next resolves `canonical: '/'` to the bare origin with no trailing
  * slash, so the home entry carries none either — a sitemap URL that differs
  * from the page's own canonical by one character is a duplicate-URL signal.
+ *
+ * lastModified is the date a page's content last changed, written by hand.
+ * Stamping the build time on everything tells Google each deploy rewrote the
+ * whole site, and Google ignores lastmod once it proves unreliable. Update the
+ * date when the words change; case studies carry none because no edit date is
+ * recorded for them.
  */
+const SERVICES_UPDATED = '2026-12-14'
+
 export default function sitemap() {
-  const lastModified = new Date()
+  const newestPost = publishedPosts.map((post) => post.date).sort().at(-1)
 
   const routes = [
-    { path: '', changeFrequency: 'monthly', priority: 1 },
-    { path: '/services', changeFrequency: 'monthly', priority: 0.9 },
-    { path: '/projects', changeFrequency: 'monthly', priority: 0.8 },
-    { path: '/blog', changeFrequency: 'monthly', priority: 0.7 },
-    { path: '/about', changeFrequency: 'yearly', priority: 0.7 },
+    { path: '', lastModified: '2026-12-14', changeFrequency: 'monthly', priority: 1 },
+    { path: '/services', lastModified: SERVICES_UPDATED, changeFrequency: 'monthly', priority: 0.9 },
+    { path: '/projects', lastModified: '2026-11-26', changeFrequency: 'monthly', priority: 0.8 },
+    { path: '/blog', lastModified: newestPost, changeFrequency: 'monthly', priority: 0.7 },
+    { path: '/about', lastModified: '2026-11-26', changeFrequency: 'yearly', priority: 0.7 },
   ]
 
   return [
     ...routes.map((route) => ({
       url: `${SITE_URL}${route.path}`,
-      lastModified,
+      lastModified: route.lastModified,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
     ...servicePages.map((service) => ({
       url: `${SITE_URL}/services/${service.slug}`,
-      lastModified,
+      lastModified: SERVICES_UPDATED,
       changeFrequency: 'monthly',
       priority: 0.8,
     })),
     ...publishedProjects.map((project) => ({
       url: `${SITE_URL}/projects/${project.slug}`,
-      lastModified,
       changeFrequency: 'yearly',
       priority: 0.6,
     })),
@@ -50,7 +57,7 @@ export default function sitemap() {
        rebuild does not mean the writing changed. */
     ...publishedPosts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
-      lastModified: new Date(post.date),
+      lastModified: post.date,
       changeFrequency: 'yearly',
       priority: 0.6,
     })),

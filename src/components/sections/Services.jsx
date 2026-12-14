@@ -184,7 +184,7 @@ export default function Services() {
                       {active.number}
                     </span>
                     <Link
-                      href={services.cta.href}
+                      href={`/services/${active.slug}`}
                       aria-label={`Read more about ${active.title}`}
                       className="group shrink-0 text-text transition-colors duration-300 hover:text-accent"
                     >

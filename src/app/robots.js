@@ -1,29 +1,42 @@
 import { SITE_URL } from '@/lib/site'
 
 /**
- * Public portfolio pages are available to search engines and AI assistants.
- * Search crawlers are explicitly listed for clarity; the wildcard rule also
- * permits other compliant crawlers. Training crawlers are separate agents and
- * are explicitly allowed because this portfolio is public and the owner wants
- * broad AI discovery and access.
+ * Crawler policy, grouped by what each crawler does with a page.
  *
- * Next's own /_next/static assets remain crawlable so search engines can render
- * the site. No private or authenticated routes are exposed by these rules.
+ * A named group replaces the `*` group for that crawler rather than adding to
+ * it, so the /api/ rule has to be repeated in each group that needs it. /api/ is the contact
+ * form endpoint: it answers POST only and holds nothing to index.
+ *
+ * Search and answer crawlers decide whether the site can be found or cited.
+ * Training crawlers are a separate choice that does not affect search
+ * visibility. They are allowed because the owner wants broad AI discovery; to
+ * opt out, change that one group to `disallow: '/'` and leave the rest alone.
+ * Their access is exactly what it was before the groups existed: everything.
  */
+const PRIVATE = '/api/'
+
+/** Build the index behind Google, Bing, ChatGPT search, Claude and Perplexity. */
+const SEARCH = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']
+
+/** Fetch one page because a person asked an assistant about it. */
+const USER_REQUESTED = ['ChatGPT-User', 'Claude-User', 'Perplexity-User']
+
+/** Collect pages for model training or grounding, not for search ranking. */
+const TRAINING = [
+  'GPTBot',
+  'ClaudeBot',
+  'Google-Extended',
+  'Applebot-Extended',
+  'Meta-ExternalAgent',
+]
+
 export default function robots() {
   return {
     rules: [
-      { userAgent: '*', allow: '/' },
-      { userAgent: 'OAI-SearchBot', allow: '/' },
-      { userAgent: 'ChatGPT-User', allow: '/' },
-      { userAgent: 'GPTBot', allow: '/' },
-      { userAgent: 'Claude-SearchBot', allow: '/' },
-      { userAgent: 'ClaudeBot', allow: '/' },
-      { userAgent: 'Claude-User', allow: '/' },
-      { userAgent: 'PerplexityBot', allow: '/' },
-      { userAgent: 'Google-Extended', allow: '/' },
-      { userAgent: 'Applebot-Extended', allow: '/' },
-      { userAgent: 'Meta-ExternalAgent', allow: '/' },
+      { userAgent: '*', allow: '/', disallow: PRIVATE },
+      { userAgent: SEARCH, allow: '/', disallow: PRIVATE },
+      { userAgent: USER_REQUESTED, allow: '/', disallow: PRIVATE },
+      { userAgent: TRAINING, allow: '/' },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   }

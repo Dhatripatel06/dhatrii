@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header'
 import SmoothScroll from '@/components/layout/SmoothScroll'
 import GalaxyBackground from '@/components/ui/GalaxyBackground'
 import { profile } from '@/data/content'
+import { servicePages } from '@/data/service-pages'
 import {
   GOOGLE_SITE_VERIFICATION,
   SITE_DESCRIPTION,
@@ -50,9 +51,9 @@ export const metadata = {
     description: SITE_DESCRIPTION,
     path: '/',
   }),
-  authors: [{ name: profile.name, url: SITE_URL }],
+  authors: [{ name: profile.name, url: `${SITE_URL}/about` }],
   creator: profile.name,
-  publisher: profile.name,
+  publisher: profile.brand,
   icons: { icon: '/favicon.svg' },
   verification: { google: GOOGLE_SITE_VERIFICATION },
 }
@@ -64,6 +65,16 @@ export const viewport = {
   initialScale: 1,
 }
 
+/* Passed down as plain labels: Footer is a client component, and importing the
+   service data there would ship every service page's copy in the JS bundle. */
+const SERVICE_LINKS = servicePages.map(({ slug, shortTitle }) => ({ slug, label: shortTitle }))
+
+/* Scroll reveals are server-rendered at near-zero opacity and the FAQ's closed
+   panels at zero height. Without JavaScript nothing would ever open them, so a
+   reader or crawler that does not run scripts gets the finished state. */
+const NO_SCRIPT_CSS =
+  '[style*="opacity:0"]{opacity:1!important;transform:none!important}[style*="height:0"]{height:auto!important}'
+
 export default function RootLayout({ children }) {
   return (
     <html
@@ -74,12 +85,15 @@ export default function RootLayout({ children }) {
       {/* No background on the wrapper below: an opaque ancestor would paint
           over the fixed -z-10 starfield. The page ground comes from `body`. */}
       <body>
+        <noscript>
+          <style dangerouslySetInnerHTML={{ __html: NO_SCRIPT_CSS }} />
+        </noscript>
         <SmoothScroll />
         <div className="min-h-screen">
           <GalaxyBackground />
           <Header />
           <main id="main">{children}</main>
-          <Footer />
+          <Footer serviceLinks={SERVICE_LINKS} />
         </div>
       </body>
     </html>

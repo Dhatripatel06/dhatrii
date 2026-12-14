@@ -2,6 +2,11 @@
  * Search landing pages for services Dhatri can scope and deliver directly.
  * Claims are deliberately limited to capabilities and evidence already
  * represented in the portfolio. No ranking, revenue or delivery guarantees.
+ *
+ * `summary` is the direct answer: one self-contained sentence that names Dhatrii
+ * and the service, shown under the h1 and reused in the schema and /llms.txt.
+ * `technologies` lists only tools already named in a case study or on /about,
+ * or that the service itself consists of.
  */
 export const servicePages = [
   {
@@ -10,6 +15,7 @@ export const servicePages = [
     shortTitle: 'SEO & Website Optimization',
     metaTitle: 'SEO Services India | Technical & On-Page SEO | Dhatrii',
     metaDescription: 'Technical SEO and on-page website optimization for businesses in India. Improve crawlability, metadata, site structure and search performance with Dhatrii.',
+    summary: 'Dhatrii’s SEO service fixes the technical and on-page problems that stop a website being found: crawling, indexing, page structure, metadata, internal links and structured data.',
     intro: 'Make your website easier for search engines to crawl and easier for potential customers to understand. Dhatrii helps businesses improve the technical and on-page foundations of their websites.',
     bestFor: 'Businesses with a new website, an underperforming website, or Search Console issues who need a clear, practical SEO implementation plan.',
     deliverables: [
@@ -26,6 +32,33 @@ export const servicePages = [
       'Document what changed and what needs ongoing content or authority work.',
     ],
     scopeNote: 'SEO is competitive and ongoing. No one can guarantee a first-place ranking. Search visibility depends on relevance, competition, site quality, content and authority over time.',
+    problems: [
+      'Pages that are missing from Google, or marked in Search Console as crawled but not indexed',
+      'Several pages competing for the same search, or pages with duplicate or missing titles',
+      'A site that looks finished but never says plainly what the business does and where it works',
+      'No sitemap, canonical URLs or structured data, so search engines have to guess',
+    ],
+    technologies: [
+      'Google Search Console',
+      'XML sitemaps and robots.txt',
+      'Schema.org structured data (JSON-LD)',
+      'Next.js metadata and server rendering',
+    ],
+    faqs: [
+      {
+        q: 'What is the difference between technical SEO and on-page SEO?',
+        a: 'Technical SEO is whether a search engine can reach, render and index a page: crawling, canonical URLs, sitemaps, speed. On-page SEO is whether the page answers the search once it gets there: titles, headings, copy and internal links. This service covers both.',
+      },
+      {
+        q: 'How long does SEO take to show results?',
+        a: 'Fixes go live as soon as they are deployed, but search engines have to recrawl the site before anything changes, and competitive searches take longer. There is no honest fixed date, and nobody can guarantee a position.',
+      },
+      {
+        q: 'Does this include content writing or link building?',
+        a: 'Not by default. The service covers technical and on-page work. The handover lists what ongoing content or authority work would help next, and that can be scoped separately.',
+      },
+    ],
+    relatedPosts: ['business-website-cost-gujarat-2026'],
     relatedProjects: [],
     featuredInOverview: true,
   },
@@ -35,6 +68,7 @@ export const servicePages = [
     shortTitle: 'Website Development',
     metaTitle: 'Website Development Services India | Dhatrii',
     metaDescription: 'Responsive business websites built with Next.js and modern web tools. Work directly with Dhatri Patel at Dhatrii for design, development and launch.',
+    summary: 'Dhatrii designs and builds responsive business websites, from layout to launch, with enquiry forms, WhatsApp contact and search-ready page structure included.',
     intro: 'A business website should explain what you offer, build trust and make it easy for the right visitor to contact you. Dhatrii designs and develops responsive websites with clear content, useful calls to action and search-friendly foundations.',
     bestFor: 'Startups, service businesses and local businesses that need a new website or a practical rebuild of an outdated one.',
     deliverables: [
@@ -51,6 +85,37 @@ export const servicePages = [
       'Test the site, launch it and hand over access and documentation.',
     ],
     scopeNote: 'Copywriting, photography, advanced integrations and ongoing SEO are scoped separately when required.',
+    problems: [
+      'No website, so customers who search for the business find nothing',
+      'An older site that is hard to read or use on a phone',
+      'Visitors who arrive but cannot see what you offer or how to get in touch',
+      'A domain or hosting account that someone else controls',
+    ],
+    technologies: [
+      'Next.js',
+      'React',
+      'Tailwind CSS',
+      'Figma',
+    ],
+    faqs: [
+      {
+        q: 'How long does a business website take?',
+        a: 'About two weeks for a typical business website. The exact timeline depends on the number of pages and how ready the content is, and it is confirmed in writing before work starts.',
+      },
+      {
+        q: 'Will the website work on phones?',
+        a: 'Yes. Every layout is built for phone, tablet and desktop, and checked on each before launch.',
+      },
+      {
+        q: 'Who owns the website after launch?',
+        a: 'You do. The domain, hosting and source code are set up in your name or transferred to you at handover.',
+      },
+      {
+        q: 'Do I need a website or a mobile app?',
+        a: 'Most businesses that mainly need to be found and contacted need a website. An app earns its cost when people use it repeatedly or need phone features such as offline access or notifications.',
+      },
+    ],
+    relatedPosts: ['business-website-cost-gujarat-2026', 'mobile-app-or-website-for-your-business'],
     relatedProjects: ['learnnova', 'one-stop-solution'],
     featuredInOverview: false,
   },
@@ -60,6 +125,7 @@ export const servicePages = [
     shortTitle: 'Web Applications',
     metaTitle: 'Custom Web Application Development India | Dhatrii',
     metaDescription: 'Custom React and Next.js web applications, portals and dashboards for startups and businesses. Plan and build with Dhatri Patel at Dhatrii.',
+    summary: 'Dhatrii builds custom web applications: dashboards, portals, booking systems and internal tools that run in a browser, with user accounts, role-based access and a database behind them.',
     intro: 'When spreadsheets and disconnected tools stop working, a custom web application can bring the workflow into one place. Dhatrii builds browser-based products such as dashboards, portals and internal business tools.',
     bestFor: 'Startups building a web product and businesses that need role-based portals, admin dashboards or connected workflows.',
     deliverables: [
@@ -76,6 +142,35 @@ export const servicePages = [
       'Test critical flows and deploy to accounts owned by the client.',
     ],
     scopeNote: 'Integrations, hosting, security requirements and ongoing support depend on the agreed scope.',
+    problems: [
+      'Several people editing and emailing the same spreadsheet',
+      'Customers, staff and managers needing different access to the same data',
+      'Information copied by hand between tools that do not talk to each other',
+      'No clear view of what stage an order, application or request has reached',
+    ],
+    technologies: [
+      'React',
+      'Next.js',
+      'Node and Express',
+      'Firebase and Firestore',
+      'REST APIs',
+      'Socket.IO',
+    ],
+    faqs: [
+      {
+        q: 'What is the difference between a website and a web application?',
+        a: 'A website mainly presents information. A web application lets people sign in and do something: submit, approve, track or manage. If users need accounts and the data changes as they work, it is a web application.',
+      },
+      {
+        q: 'How long does a web application take to build?',
+        a: 'A first version is usually five to six weeks. Screens, roles and integrations change that, so the timeline is agreed in writing after scoping.',
+      },
+      {
+        q: 'Can it connect to software we already use?',
+        a: 'Usually, if that software offers an API. Checking what each existing tool allows is part of scoping, before anything is promised.',
+      },
+    ],
+    relatedPosts: ['who-owns-your-app-code-and-accounts', 'mobile-app-or-website-for-your-business'],
     relatedProjects: ['jobzee', 'learnnova'],
     featuredInOverview: false,
   },
@@ -85,6 +180,7 @@ export const servicePages = [
     shortTitle: 'Mobile App Development',
     metaTitle: 'Flutter Mobile App Development India | Dhatrii',
     metaDescription: 'Flutter app development for Android and iOS, including API, Firebase and AI feature integrations. Work directly with Dhatri Patel at Dhatrii.',
+    summary: 'Dhatrii develops mobile apps in Flutter, using one codebase for both Android and iOS, with sign-in, backend integration, offline handling and store submission support.',
     intro: 'Build one cross-platform mobile product for Android and iOS. Dhatrii develops Flutter applications with practical user flows, backend integrations and a release process that keeps project ownership with you.',
     bestFor: 'Startups and businesses that need a customer-facing mobile app, an internal field tool or a first version of a mobile product.',
     deliverables: [
@@ -101,6 +197,39 @@ export const servicePages = [
       'Test release candidates and prepare the agreed store handover.',
     ],
     scopeNote: 'App Store and Play Store approvals are controlled by the platform providers and cannot be guaranteed by a developer.',
+    problems: [
+      'Paying to build and maintain separate Android and iPhone apps',
+      'Customers who need to book, order or track something from their phone',
+      'Field or shop-floor staff whose app stops working when the signal drops',
+      'Store listings and source code registered in a developer’s name instead of yours',
+    ],
+    technologies: [
+      'Flutter and Dart',
+      'Firebase and Firestore',
+      'REST APIs',
+      'Hive for offline storage',
+      'GetX',
+      'ONNX Runtime and Google ML Kit',
+    ],
+    faqs: [
+      {
+        q: 'Why does Dhatrii use Flutter?',
+        a: 'Flutter serves Android and iOS from one codebase, so a feature is built once instead of twice. That keeps the cost of a first version and of every later change down.',
+      },
+      {
+        q: 'How long does a Flutter app take to build?',
+        a: 'Usually six to ten weeks, depending on the number of screens and integrations. You get a firm timeline in writing before work starts.',
+      },
+      {
+        q: 'Can the app work offline?',
+        a: 'Yes, when it is designed in from the start. Shiftly, one of the case studies, keeps a local copy of the schedule on the phone and syncs changes when the connection returns.',
+      },
+      {
+        q: 'Will you publish the app to the Play Store and App Store?',
+        a: 'Submission support is included, using store accounts in your name. Approval itself is decided by Google and Apple.',
+      },
+    ],
+    relatedPosts: ['flutter-vs-react-native-indian-startup-mvp', 'offline-first-mobile-apps', 'mobile-app-or-website-for-your-business'],
     relatedProjects: ['shiftly', 'mindheal', 'agreecare'],
     featuredInOverview: false,
   },
@@ -110,6 +239,7 @@ export const servicePages = [
     shortTitle: 'AI Integration',
     metaTitle: 'AI Integration Services India | AI Features & Automation | Dhatrii',
     metaDescription: 'Integrate AI capabilities into web and mobile products with APIs, document workflows and on-device ML. Explore AI development with Dhatrii.',
+    summary: 'Dhatrii adds AI features to web and mobile products, either through hosted model APIs or with models that run on the user’s own device.',
     intro: 'Add AI where it solves a real product or workflow problem. Dhatrii can help scope and integrate model APIs, AI-assisted features and on-device machine-learning capabilities into web and mobile applications.',
     bestFor: 'Teams that have a defined use case for AI and need it connected to an existing product or a new application.',
     deliverables: [
@@ -126,6 +256,35 @@ export const servicePages = [
       'Integrate the approved approach and document its limitations.',
     ],
     scopeNote: 'AI output can be inaccurate. Sensitive or high-impact use cases require human review, appropriate privacy controls and domain-specific validation.',
+    problems: [
+      'An AI idea with no clear view of whether it is feasible or worth the running cost',
+      'Sensitive data, such as faces, voices or health information, that should not be sent to a server',
+      'A working demo that has never been connected to the real product',
+      'AI output shown to users with no safeguards or review',
+    ],
+    technologies: [
+      'ONNX Runtime',
+      'TensorFlow Lite',
+      'Google ML Kit',
+      'Hosted model APIs',
+      'Flutter',
+      'React and Next.js',
+    ],
+    faqs: [
+      {
+        q: 'What is on-device AI?',
+        a: 'On-device AI runs the model on the phone instead of sending data to a server. It protects private data and works without a connection, but the app gets larger and the model has to fit within a phone’s memory and speed limits.',
+      },
+      {
+        q: 'Has Dhatrii built an AI product before?',
+        a: 'Yes. MindHeal is a Flutter app that recognises emotion on the device using ONNX Runtime and Google ML Kit, so camera frames are never uploaded. The case study explains how it was built.',
+      },
+      {
+        q: 'Do I always need AI for this?',
+        a: 'No. The first step is deciding whether AI is the right tool. If a simple rule or a better form solves the problem, that is cheaper to build and easier to trust.',
+      },
+    ],
+    relatedPosts: ['on-device-ai-mobile-apps'],
     relatedProjects: ['mindheal', 'agreecare'],
     featuredInOverview: true,
   },
@@ -135,6 +294,7 @@ export const servicePages = [
     shortTitle: 'MVP Development',
     metaTitle: 'MVP Development for Startups India | Dhatrii',
     metaDescription: 'Plan and build a focused startup MVP with web or Flutter technology. Work directly with Dhatri Patel at Dhatrii from scope to deployment.',
+    summary: 'Dhatrii builds MVPs for founders: the smallest working version of a product that real users can test, on web or mobile, scoped before any code is written.',
     intro: 'Turn an idea into the smallest useful product that real users can test. Dhatrii helps founders define the first release, build its essential workflows and prepare it for feedback.',
     bestFor: 'Founders validating a product idea, preparing a pilot or needing a working version to put in front of early users.',
     deliverables: [
@@ -151,6 +311,33 @@ export const servicePages = [
       'Launch, hand over and identify what user feedback should guide next.',
     ],
     scopeNote: 'An MVP is not a promise of product-market fit or funding. It is a focused way to test a product assumption with real users.',
+    problems: [
+      'An idea described many times that nobody can use yet',
+      'A feature list too long to afford or finish as a first release',
+      'Investors or pilot customers asking to see something that works',
+      'Guessing what users want instead of watching what they do',
+    ],
+    technologies: [
+      'React and Next.js',
+      'Flutter',
+      'Firebase',
+      'Node',
+    ],
+    faqs: [
+      {
+        q: 'What is an MVP?',
+        a: 'An MVP, or minimum viable product, is the smallest version of a product that real people can use to test whether the idea holds up. It is a working product with a short feature list, not a mock-up.',
+      },
+      {
+        q: 'How long does an MVP take?',
+        a: 'A web MVP is usually five to six weeks. A Flutter app is six to ten weeks. Agreeing what can wait for a later release is what keeps it there.',
+      },
+      {
+        q: 'Should my MVP be a website or an app?',
+        a: 'Choose by how people will use it. A web MVP is quicker to change and needs no install. A mobile app makes sense when the product depends on the phone itself: camera, offline use or notifications.',
+      },
+    ],
+    relatedPosts: ['flutter-vs-react-native-indian-startup-mvp', 'mobile-app-or-website-for-your-business', 'who-owns-your-app-code-and-accounts'],
     relatedProjects: ['jobzee', 'learnnova'],
     featuredInOverview: false,
   },
@@ -160,6 +347,7 @@ export const servicePages = [
     shortTitle: 'Ecommerce Development',
     metaTitle: 'Ecommerce Website Development India | Dhatrii',
     metaDescription: 'Build an online store with product catalogs, ordering flows, payment integrations and admin tools. Ecommerce development by Dhatrii.',
+    summary: 'Dhatrii builds online stores and product catalogues with search, ordering and an admin panel, with checkout by payment gateway or by WhatsApp confirmation.',
     intro: 'Give customers a clear way to discover products and place orders while keeping catalog and order operations manageable for your business. Dhatrii builds ecommerce experiences around the workflow you actually need.',
     bestFor: 'Retailers, product businesses and startups that need an online catalog, ordering website or a custom commerce workflow.',
     deliverables: [
@@ -176,6 +364,34 @@ export const servicePages = [
       'Test ordering, payment and notification paths before launch.',
     ],
     scopeNote: 'Payment gateway approval, transaction fees, tax configuration, shipping integrations and legal policies are client- and provider-dependent.',
+    problems: [
+      'A catalogue that lives in PDFs and goes out of date',
+      'Customers who cannot find a product by name or item code',
+      'Orders arriving as scattered messages and screenshots',
+      'Needing a developer every time a product or price changes',
+    ],
+    technologies: [
+      'React and Next.js',
+      'JavaScript, HTML and CSS',
+      'Node',
+      'Firebase',
+      'WhatsApp ordering links',
+    ],
+    faqs: [
+      {
+        q: 'Can customers order through WhatsApp instead of paying online?',
+        a: 'Yes. One Stop Solution works this way: the customer builds an order list, gets an order number, and confirms price, availability and delivery on WhatsApp.',
+      },
+      {
+        q: 'Can I add and edit products myself?',
+        a: 'Yes. An admin panel for adding, updating and managing products can be part of the build, so routine changes do not need a developer.',
+      },
+      {
+        q: 'Can you integrate online payments?',
+        a: 'Yes, where the project needs it. The payment provider has to approve your business account, and its fees and rules apply, so that is checked during scoping.',
+      },
+    ],
+    relatedPosts: ['business-website-cost-gujarat-2026', 'who-owns-your-app-code-and-accounts'],
     relatedProjects: ['one-stop-solution'],
     featuredInOverview: true,
   },
@@ -185,6 +401,7 @@ export const servicePages = [
     shortTitle: 'CRM & ERP Software',
     metaTitle: 'Custom CRM & ERP Software Development India | Dhatrii',
     metaDescription: 'Plan custom CRM, ERP and business management software for your workflows, teams and operations. Scope a tailored solution with Dhatrii.',
+    summary: 'Dhatrii plans and builds custom CRM and ERP-style software that keeps customer, staff, stock and order records in one system shaped around how your team works.',
     intro: 'If off-the-shelf tools do not match the way your business operates, a custom CRM or ERP-style system can bring customer records, internal processes and operational data into a workflow designed around your team.',
     bestFor: 'Growing businesses that need a tailored customer, employee, inventory, sales or operations management system.',
     deliverables: [
@@ -201,7 +418,93 @@ export const servicePages = [
       'Roll out in stages with data ownership and handover agreed upfront.',
     ],
     scopeNote: 'CRM and ERP projects vary substantially. Data migration, accounting compliance, payroll, inventory rules and third-party integrations require separate discovery and acceptance criteria.',
-    relatedProjects: [],
+    problems: [
+      'Customer details spread across phones, notebooks and spreadsheets',
+      'Off-the-shelf software that charges for modules you do not use and lacks the one you need',
+      'Managers who have to ask around to find out the status of something',
+      'Everyone having access to everything, because the tool has no roles',
+    ],
+    technologies: [
+      'React and Next.js',
+      'Node',
+      'Firebase and Firestore',
+      'REST APIs',
+      'Flutter for mobile access',
+    ],
+    faqs: [
+      {
+        q: 'What is the difference between a CRM and an ERP?',
+        a: 'A CRM manages customers: contacts, enquiries, sales and follow-ups. An ERP manages the wider operation: stock, orders, staff and finance. Many businesses need a few parts of each rather than a complete version of either.',
+      },
+      {
+        q: 'Should I build a custom CRM or buy an existing one?',
+        a: 'Buy one if your process is standard, because it will be cheaper and available today. Build one when your workflow is unusual enough that people keep working around the tool.',
+      },
+      {
+        q: 'Do we have to build the whole system at once?',
+        a: 'No, and it is better not to. The project starts with the module that removes the most manual work, and others follow once people are using it.',
+      },
+    ],
+    relatedPosts: ['who-owns-your-app-code-and-accounts'],
+    relatedProjects: ['shiftly', 'one-stop-solution'],
     featuredInOverview: true,
+  },
+  {
+    slug: 'custom-software-development',
+    title: 'Custom Software Development',
+    shortTitle: 'Custom Software',
+    metaTitle: 'Custom Software Development India | Dhatrii',
+    metaDescription: 'Custom business software built around your workflow: internal tools, automation and integrations across web and mobile. Led by Dhatri Patel at Dhatrii.',
+    summary: 'Dhatrii builds custom software for businesses: internal tools, workflow automation and integrations across web and mobile, designed around one company’s process instead of a generic product.',
+    intro: 'Some problems do not fit a website, an app or an off-the-shelf product neatly. Dhatrii starts from the process you want to fix, then decides with you whether the answer is a web tool, a mobile app, an integration between systems you already have, or a combination.',
+    bestFor: 'Businesses with a specific process that existing software does not fit, and teams that need web, mobile and existing systems to work together.',
+    deliverables: [
+      'A written description of the current process and what should change',
+      'A recommendation on whether to build, integrate or buy',
+      'The agreed web, mobile or integration build',
+      'User accounts, roles and data storage where the process needs them',
+      'Deployment, documentation and source code in your ownership',
+    ],
+    approach: [
+      'Walk through the process as it works today, including the workarounds.',
+      'Agree the smallest build that removes the most manual effort.',
+      'Build in stages that people can open and use.',
+      'Launch, hand over the accounts and support the first weeks of use.',
+    ],
+    scopeNote: 'Security, compliance, data migration and third-party integration requirements vary by business and are scoped before a price is agreed.',
+    problems: [
+      'Staff retyping the same information into more than one place',
+      'A process that depends on one person remembering the steps',
+      'Paying for software and still running the real work in spreadsheets',
+      'Systems that each hold part of the picture and never agree',
+    ],
+    technologies: [
+      'React and Next.js',
+      'Flutter',
+      'Node and Express',
+      'Firebase and Firestore',
+      'REST APIs',
+    ],
+    faqs: [
+      {
+        q: 'What counts as custom software?',
+        a: 'Software built for one organisation’s process rather than sold to many. That can be an internal dashboard, a staff app, an ordering tool or an integration that moves data between systems you already use.',
+      },
+      {
+        q: 'How is this different from web application development?',
+        a: 'Web application development assumes the answer runs in a browser. Custom software starts one step earlier, with the process, and the result may be a web tool, a mobile app, an integration or several of them together.',
+      },
+      {
+        q: 'How is custom software priced?',
+        a: 'As a fixed scope and price, not an hourly rate. After the first conversation you get what will be built, the timeline and the cost in writing, and you approve it before work begins.',
+      },
+      {
+        q: 'Who maintains the software after launch?',
+        a: 'Every project includes 30 days of free bug fixes. After that you can take it in-house with the handover documentation or continue on a monthly retainer.',
+      },
+    ],
+    relatedPosts: ['who-owns-your-app-code-and-accounts', 'offline-first-mobile-apps'],
+    relatedProjects: ['one-stop-solution', 'shiftly', 'jobzee'],
+    featuredInOverview: false,
   },
 ]

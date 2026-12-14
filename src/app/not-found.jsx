@@ -2,7 +2,7 @@ import ArrowButton from '@/components/ui/ArrowButton'
 import Reveal from '@/components/ui/Reveal'
 
 export const metadata = {
-  title: 'Page not found | Dhatri Patel',
+  title: 'Page not found | Dhatrii',
   robots: { index: false, follow: true },
 }
 
