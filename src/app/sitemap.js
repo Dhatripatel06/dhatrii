@@ -1,5 +1,5 @@
 import { SITE_URL } from '@/lib/site'
-import { publishedProjects } from '@/data/content'
+import { about, publishedProjects } from '@/data/content'
 import { publishedPosts } from '@/data/blog'
 import { servicePages } from '@/data/service-pages'
 
@@ -32,7 +32,13 @@ export default function sitemap() {
     { path: '/services', lastModified: SERVICES_UPDATED, changeFrequency: 'monthly', priority: 0.9 },
     { path: '/projects', lastModified: '2026-11-26', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/blog', lastModified: newestPost, changeFrequency: 'monthly', priority: 0.7 },
-    { path: '/about', lastModified: '2026-11-26', changeFrequency: 'yearly', priority: 0.7 },
+    {
+      path: '/about',
+      lastModified: '2026-12-14',
+      changeFrequency: 'yearly',
+      priority: 0.7,
+      images: [`${SITE_URL}${about.image.src}`],
+    },
   ]
 
   return [
@@ -41,12 +47,14 @@ export default function sitemap() {
       lastModified: route.lastModified,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
+      images: route.images,
     })),
     ...servicePages.map((service) => ({
       url: `${SITE_URL}/services/${service.slug}`,
       lastModified: SERVICES_UPDATED,
       changeFrequency: 'monthly',
       priority: 0.8,
+      images: service.image && [`${SITE_URL}${service.image.src}`],
     })),
     ...publishedProjects.map((project) => ({
       url: `${SITE_URL}/projects/${project.slug}`,

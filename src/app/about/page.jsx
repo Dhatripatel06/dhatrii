@@ -84,6 +84,19 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="section pt-0" aria-label="Dhatri Patel, founder of Dhatrii">
+        <div className="shell">
+          <Reveal className="relative mx-auto aspect-square max-w-[440px] overflow-hidden rounded-card">
+            <SmartImage
+              src={about.image.src}
+              alt={about.image.alt}
+              sizes="(min-width: 480px) 440px, 100vw"
+              className="h-full w-full object-cover"
+            />
+          </Reveal>
+        </div>
+      </section>
+
       {/* --------------------------------------------------------- Audience */}
       <section className="section pt-0" aria-labelledby="audience-heading">
         <div className="shell">

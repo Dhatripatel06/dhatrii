@@ -1084,6 +1084,10 @@ export const about = {
     description:
       'Meet Dhatri Patel, the person behind Dhatrii, an independent digital solutions practice for SEO, websites, apps, AI integrations and custom business software.',
   },
+  image: {
+    src: '/images/dhatri-patel-founder-dhatrii.webp',
+    alt: 'Dhatri Patel, founder of Dhatrii: Digital solutions that help businesses build, launch and grow',
+  },
   eyebrow: 'About',
   titleLight: 'Work directly with',
   titleBold: 'the person building it',

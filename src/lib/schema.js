@@ -1,6 +1,7 @@
 import { SITE_URL } from './site'
 import { absolute } from './seo'
 import {
+  about,
   brandSummary,
   faqs,
   pricing,
@@ -270,6 +271,7 @@ export function profilePageSchema() {
     '@id': `${SITE_URL}/about`,
     url: `${SITE_URL}/about`,
     name: `About ${profile.name}`,
+    image: absolute(about.image.src),
     inLanguage: 'en',
     isPartOf: { '@id': WEBSITE_ID },
     mainEntity: person,
@@ -356,6 +358,7 @@ export function servicePageSchema(service) {
     '@id': `${url}#service`,
     name: service.title,
     description: service.summary,
+    ...(service.image && { image: absolute(service.image.src) }),
     serviceType: service.title,
     url,
     provider: { ...brandRef(), founder: personRef() },

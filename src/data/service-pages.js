@@ -17,6 +17,12 @@ export const servicePages = [
     metaDescription: 'Technical SEO and on-page website optimization for businesses in India. Improve crawlability, metadata, site structure and search performance with Dhatrii.',
     summary: 'Dhatrii’s SEO service fixes the technical and on-page problems that stop a website being found: crawling, indexing, page structure, metadata, internal links and structured data.',
     intro: 'Make your website easier for search engines to crawl and easier for potential customers to understand. Dhatrii helps businesses improve the technical and on-page foundations of their websites.',
+    image: {
+      src: '/images/dhatrii-seo-ecommerce-custom-software.webp',
+      alt: 'Dhatrii SEO, ecommerce and custom software services: Get found. Build better. Grow online.',
+      /* The mock screens show invented numbers, so the page has to say so. */
+      caption: 'Illustration. The figures on the screens are sample data, not client results.',
+    },
     bestFor: 'Businesses with a new website, an underperforming website, or Search Console issues who need a clear, practical SEO implementation plan.',
     deliverables: [
       'Technical SEO review covering indexability, crawl paths and canonical URLs',
@@ -70,6 +76,12 @@ export const servicePages = [
     metaDescription: 'Responsive business websites built with Next.js and modern web tools. Work directly with Dhatri Patel at Dhatrii for design, development and launch.',
     summary: 'Dhatrii designs and builds responsive business websites, from layout to launch, with enquiry forms, WhatsApp contact and search-ready page structure included.',
     intro: 'A business website should explain what you offer, build trust and make it easy for the right visitor to contact you. Dhatrii designs and develops responsive websites with clear content, useful calls to action and search-friendly foundations.',
+    image: {
+      src: '/images/dhatrii-websites-apps-mvps.webp',
+      alt: 'Dhatrii website, app and MVP development: From idea to launch, shown on a laptop and phone',
+      /* The mock screens show invented numbers, so the page has to say so. */
+      caption: 'Illustration. The figures on the screens are sample data, not client results.',
+    },
     bestFor: 'Startups, service businesses and local businesses that need a new website or a practical rebuild of an outdated one.',
     deliverables: [
       'Responsive page layouts for mobile, tablet and desktop',
