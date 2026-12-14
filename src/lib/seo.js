@@ -26,7 +26,14 @@ const GENERATED_CARD = {
   alt: 'Dhatrii — digital solutions and software development by Dhatri Patel in India',
 }
 
-export function buildMetadata({ title, description, path, type = 'website', images }) {
+export function buildMetadata({
+  title,
+  description,
+  path,
+  type = 'website',
+  images,
+  publishedTime,
+}) {
   const resolved = Array.isArray(images) && images.length > 0 ? images : [GENERATED_CARD]
 
   return {
@@ -41,6 +48,9 @@ export function buildMetadata({ title, description, path, type = 'website', imag
       description,
       url: path,
       images: resolved,
+      /* Only articles carry a date and byline; nothing else on the site has a
+         publication date to state. */
+      ...(publishedTime && { publishedTime, authors: [absolute('/about')] }),
     },
     twitter: {
       card: 'summary_large_image',

@@ -45,7 +45,7 @@ export default function WorkProcess() {
                   {/* Inset title box */}
                   <div className="mt-auto rounded-[22px] border border-line bg-white/[0.03] px-5 py-4">
                     <h3 className="font-display text-lg font-semibold leading-snug sm:text-xl">
-                      {step.title[0]}
+                      {step.title[0]}{' '}
                       <br />
                       {step.title[1]}
                     </h3>

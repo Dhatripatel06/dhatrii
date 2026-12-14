@@ -72,7 +72,7 @@ export default function Closing() {
 
               <div className="mt-2 flex items-end justify-between gap-4">
                 <h2 className="text-[clamp(1.625rem,5.5vw,2.25rem)] leading-[1.05] tracking-[-0.03em]">
-                  <span className="block font-light">{social.titleLight}</span>
+                  <span className="block font-light">{social.titleLight} </span>
                   <span className="block font-bold">{social.titleBold}</span>
                 </h2>
                 <ArrowUpRight
@@ -100,7 +100,7 @@ export default function Closing() {
             />
 
             <h2 className="relative text-[clamp(1.625rem,5.5vw,2.25rem)] leading-[1.05] tracking-[-0.03em]">
-              <span className="block font-light">{whyChoose.titleLight}</span>
+              <span className="block font-light">{whyChoose.titleLight} </span>
               <span className="block font-bold">{whyChoose.titleBold}</span>
             </h2>
 

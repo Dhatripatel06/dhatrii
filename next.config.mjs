@@ -19,6 +19,11 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  /* The contact form is a section of the home page, but /contact is the address
+     people and crawlers guess. Temporary, so a real page can replace it. */
+  async redirects() {
+    return [{ source: '/contact', destination: '/#contact', permanent: false }]
+  },
   async headers() {
     return [
       { source: '/:path*', headers: SECURITY_HEADERS },

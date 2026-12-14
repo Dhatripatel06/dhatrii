@@ -42,7 +42,7 @@ export const blogIndex = {
   titleBold: 'building things',
   lede: 'Writing about what software actually costs, which tools make sense when, and the engineering behind apps that keep working when the network does not.',
   meta: {
-    title: 'Blog — Notes on Building Apps & Websites | Dhatri Patel',
+    title: 'Blog — Notes on Building Apps & Websites | Dhatrii',
     description:
       'Practical writing on what websites and apps cost, choosing between Flutter and React Native, on-device AI, offline-first apps, and who owns your code when a project ends.',
   },

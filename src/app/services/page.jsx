@@ -10,7 +10,7 @@ import {
 } from '@/data/content'
 import JsonLd from '@/components/JsonLd'
 import { buildMetadata } from '@/lib/seo'
-import { professionalServiceSchema } from '@/lib/schema'
+import { breadcrumbSchema, professionalServiceSchema } from '@/lib/schema'
 import { servicePages } from '@/data/service-pages'
 import ArrowButton from '@/components/ui/ArrowButton'
 import Reveal from '@/components/ui/Reveal'
@@ -43,7 +43,9 @@ export default function ServicesPage() {
     <>
       {/* The offer catalogue this page renders, as structured data. Prices come
           from the same numbers as the visible cards. */}
-      <JsonLd schema={professionalServiceSchema()} />
+      <JsonLd
+        schema={[professionalServiceSchema(), breadcrumbSchema(['Services', '/services'])]}
+      />
 
       {/* Extra top padding clears the fixed header, which the home page gets
           from its hero instead. */}
@@ -169,6 +171,12 @@ export default function ServicesPage() {
 
                       <div className="relative mt-9 flex flex-wrap items-center gap-4">
                         <ArrowButton href="/#contact">Start a Project</ArrowButton>
+                        <Link
+                          href={`/services/${service.slug}`}
+                          className="link-underline text-sm text-muted transition-colors duration-300 hover:text-text"
+                        >
+                          More about {service.title}
+                        </Link>
                         {/* <Link href="/#pricing" className="link-underline text-sm text-muted">
                           See full pricing
                         </Link> */}

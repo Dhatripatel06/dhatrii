@@ -10,7 +10,7 @@ import { scrollToSection } from '@/lib/lenis'
 import Reveal from '@/components/ui/Reveal'
 import Magnetic from '@/components/ui/Magnetic'
 
-export default function Footer() {
+export default function Footer({ serviceLinks = [] }) {
   const reduce = useReducedMotion()
   const pathname = usePathname()
   const year = new Date().getFullYear()
@@ -55,6 +55,23 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
+
+          {serviceLinks.length > 0 && (
+            <nav aria-label="Services">
+              <ul className="mx-auto flex max-w-xl flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm">
+                {serviceLinks.map((service) => (
+                  <li key={service.slug}>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="link-underline text-muted transition-colors duration-300 hover:text-text"
+                    >
+                      {service.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           <ul className="flex flex-wrap items-center justify-center gap-2">
             {socials.map((social) => {

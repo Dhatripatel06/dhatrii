@@ -157,7 +157,7 @@ export default function Contact() {
                 id="contact-heading"
                 className="text-[clamp(2.5rem,9vw,4rem)] leading-[1.02] tracking-[-0.03em]"
               >
-                <span className="block font-light">{contact.titleLight}</span>
+                <span className="block font-light">{contact.titleLight} </span>
                 <span className="block font-bold">{contact.titleBold}</span>
               </h2>
 

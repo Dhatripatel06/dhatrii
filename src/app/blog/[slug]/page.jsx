@@ -3,11 +3,11 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 
 import { publishedPosts, resolveTokens } from '@/data/blog'
-import { publishedProjects, services } from '@/data/content'
+import { profile, publishedProjects, services } from '@/data/content'
 import JsonLd from '@/components/JsonLd'
 import Prose from '@/components/blog/Prose'
 import { buildMetadata } from '@/lib/seo'
-import { articleSchema, articleBreadcrumb, postFaqSchema } from '@/lib/schema'
+import { articleSchema, breadcrumbSchema, postFaqSchema } from '@/lib/schema'
 import ArrowButton from '@/components/ui/ArrowButton'
 import Reveal from '@/components/ui/Reveal'
 
@@ -25,10 +25,11 @@ export async function generateMetadata({ params }) {
   if (!post) return {}
 
   return buildMetadata({
-    title: `${post.title} | Dhatri Patel`,
+    title: `${post.title} | Dhatrii`,
     description: post.description,
     path: `/blog/${post.slug}`,
     type: 'article',
+    publishedTime: post.date,
     images: [
       {
         url: `/blog/${post.slug}/opengraph-image`,
@@ -60,7 +61,7 @@ export default async function BlogPostPage({ params }) {
       <JsonLd
         schema={[
           articleSchema(post),
-          articleBreadcrumb(post),
+          breadcrumbSchema(['Blog', '/blog'], [post.title, `/blog/${post.slug}`]),
           ...(post.faq?.length ? [postFaqSchema(post)] : []),
         ]}
       />
@@ -88,6 +89,17 @@ export default async function BlogPostPage({ params }) {
               <span className="rounded-full border border-line px-3 py-1 uppercase tracking-[0.14em]">
                 {post.tag}
               </span>
+              <span>
+                By{' '}
+                <Link
+                  href="/about"
+                  rel="author"
+                  className="text-text transition-colors duration-300 hover:text-accent"
+                >
+                  {profile.name}
+                </Link>
+              </span>
+              <span aria-hidden="true">·</span>
               <time dateTime={post.date}>{post.dateLabel}</time>
               <span aria-hidden="true">·</span>
               <span>{post.readingTime}</span>
@@ -215,7 +227,7 @@ export default async function BlogPostPage({ params }) {
               <li>
                 <Reveal delay={0.1}>
                   <Link
-                    href="/services"
+                    href={`/services/${service.slug}`}
                     className="group flex items-center justify-between gap-6 rounded-card border border-accent/35 bg-accent/[0.04] p-6 transition-colors duration-500 hover:bg-accent/[0.08] sm:p-7"
                   >
                     <span className="min-w-0">

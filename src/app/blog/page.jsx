@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 
 import { blogIndex, publishedPosts } from '@/data/blog'
 import { buildMetadata } from '@/lib/seo'
-import { blogListSchema } from '@/lib/schema'
+import { blogListSchema, breadcrumbSchema } from '@/lib/schema'
 import JsonLd from '@/components/JsonLd'
 import ArrowButton from '@/components/ui/ArrowButton'
 import Reveal from '@/components/ui/Reveal'
@@ -21,7 +21,7 @@ const byNewest = [...publishedPosts].sort((a, b) => b.date.localeCompare(a.date)
 export default function BlogIndexPage() {
   return (
     <>
-      <JsonLd schema={blogListSchema(byNewest)} />
+      <JsonLd schema={[blogListSchema(byNewest), breadcrumbSchema(['Blog', '/blog'])]} />
 
       <section className="section pt-36 sm:pt-44" aria-labelledby="blog-heading">
         <div className="shell">

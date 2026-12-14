@@ -1,6 +1,14 @@
 import { SITE_URL } from './site'
 import { absolute } from './seo'
-import { faqs, pricing, profile, socials } from '@/data/content'
+import {
+  brandSummary,
+  faqs,
+  pricing,
+  profile,
+  projectsIndex,
+  publishedProjects,
+  socials,
+} from '@/data/content'
 import { resolveTokens } from '@/data/blog'
 import { servicePages } from '@/data/service-pages'
 
@@ -21,6 +29,25 @@ import { servicePages } from '@/data/service-pages'
 const PERSON_ID = `${SITE_URL}/#dhatri`
 const BUSINESS_ID = `${SITE_URL}/#practice`
 
+const WEBSITE_ID = `${SITE_URL}/#website`
+
+/* References carry a type, name and url alongside the @id. The full entity is
+   described on the home page, but a crawler reading one article or service page
+   on its own cannot follow a bare @id to another URL — it would see an author
+   or provider with no name. */
+const personRef = () => ({
+  '@type': 'Person',
+  '@id': PERSON_ID,
+  name: profile.name,
+  url: `${SITE_URL}/about`,
+})
+const brandRef = () => ({
+  '@type': 'Organization',
+  '@id': BUSINESS_ID,
+  name: profile.brand,
+  url: SITE_URL,
+})
+
 const POSTAL_ADDRESS = {
   '@type': 'PostalAddress',
   addressLocality: 'Bhavnagar',
@@ -28,8 +55,11 @@ const POSTAL_ADDRESS = {
   addressCountry: 'IN',
 }
 
-/** Profile links the site already renders in the header, hero and footer. */
-const SAME_AS = socials.map((social) => social.href)
+/** Profile links the site already renders in the hero and footer, split by
+    whose profile each one is. sameAs means "is the same entity as", so one URL
+    must never be claimed by both the person and the business. */
+const sameAsFor = (entity) =>
+  socials.filter((social) => social.entity === entity).map((social) => social.href)
 
 /** Skills evidenced by the services offered and the case studies published. */
 const KNOWS_ABOUT = [
@@ -43,6 +73,9 @@ const KNOWS_ABOUT = [
   'MVP development',
   'UI/UX design',
   'On-device machine learning',
+  'Technical SEO',
+  'Ecommerce development',
+  'Custom business software',
 ]
 
 export function personSchema() {
@@ -51,18 +84,18 @@ export function personSchema() {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: profile.name,
-    url: SITE_URL,
+    url: `${SITE_URL}/about`,
     image: absolute(profile.portrait),
     jobTitle: 'Founder and Digital Solutions Provider',
-    worksFor: { '@id': BUSINESS_ID },
+    worksFor: brandRef(),
     description:
-      'Dhatri Patel operates Dhatrii, an independent digital solutions practice providing SEO, website and app development, AI integration, ecommerce, MVP and custom business software services.',
+      'Dhatri Patel is the founder of Dhatrii, an independent digital solutions practice based in Bhavnagar, Gujarat, India, and leads its SEO, website, app, AI and custom software projects directly.',
     email: `mailto:${profile.email}`,
     address: POSTAL_ADDRESS,
     homeLocation: { '@type': 'Place', address: POSTAL_ADDRESS },
     knowsAbout: KNOWS_ABOUT,
     knowsLanguage: ['en', 'gu', 'hi'],
-    sameAs: SAME_AS,
+    sameAs: sameAsFor('person'),
   }
 }
 
@@ -97,14 +130,13 @@ function displayedPriceRange() {
 export function professionalServiceSchema({ includePricing = false } = {}) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': BUSINESS_ID,
-    name: 'Dhatrii — Digital Solutions & Software Development',
-    alternateName: ['Dhatrii', 'Dhatri Patel'],
-    brand: { '@type': 'Brand', name: 'Dhatrii' },
+    name: profile.brand,
+    alternateName: 'Dhatrii Digital Solutions',
     url: SITE_URL,
-    description:
-      'Dhatrii is an independent digital solutions practice operated by Dhatri Patel, providing SEO, website and web application development, mobile app development, AI integration, MVP development, ecommerce development, CRM and ERP software, and custom business automation for clients in India and remotely worldwide.',
+    description: brandSummary,
+    logo: absolute('/favicon.svg'),
     image: absolute('/opengraph-image'),
     email: `mailto:${profile.email}`,
     telephone: `+${profile.whatsapp}`,
@@ -118,11 +150,10 @@ export function professionalServiceSchema({ includePricing = false } = {}) {
     }],
     address: POSTAL_ADDRESS,
     areaServed: AREA_SERVED,
-    founder: { '@id': PERSON_ID },
-    provider: { '@id': PERSON_ID },
+    founder: personRef(),
     ...(includePricing && { priceRange: displayedPriceRange() }),
     currenciesAccepted: 'INR, USD',
-    sameAs: SAME_AS,
+    sameAs: sameAsFor('brand'),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Digital solutions and software development services',
@@ -130,11 +161,11 @@ export function professionalServiceSchema({ includePricing = false } = {}) {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
+          '@id': `${SITE_URL}/services/${service.slug}#service`,
           name: service.title,
-          description: service.intro,
-          serviceType: service.title,
-          areaServed: AREA_SERVED,
-          provider: { '@id': PERSON_ID },
+          description: service.summary,
+          url: `${SITE_URL}/services/${service.slug}`,
+          provider: { '@id': BUSINESS_ID },
         },
         url: `${SITE_URL}/services/${service.slug}`,
       })),
@@ -147,11 +178,11 @@ export function professionalServiceSchema({ includePricing = false } = {}) {
  * answer in the markup is one a visitor can read on the page. There is no
  * separate SEO-only question list, and there must never be one.
  */
-export function faqSchema() {
+export function faqSchema(items = faqs.items) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqs.items.map((item) => ({
+    mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: item.a },
@@ -171,6 +202,7 @@ export function projectSchema(project) {
   return {
     '@context': 'https://schema.org',
     '@type': project.schemaType,
+    '@id': `${url}#project`,
     name: project.title,
     headline: project.title,
     description: project.detail.lede,
@@ -180,28 +212,67 @@ export function projectSchema(project) {
       applicationCategory: project.applicationCategory,
       operatingSystem: 'Web browser',
     }),
-    author: { '@id': PERSON_ID },
-    creator: { '@id': PERSON_ID },
+    creator: personRef(),
+    keywords: project.detail.meta.find((item) => item.label === 'Stack')?.value,
     inLanguage: 'en',
-    isPartOf: { '@type': 'CollectionPage', name: 'Projects', url: `${SITE_URL}/projects` },
+    isPartOf: {
+      '@type': 'CollectionPage',
+      '@id': `${SITE_URL}/projects`,
+      name: 'Projects',
+      url: `${SITE_URL}/projects`,
+    },
   }
 }
 
-/** Home › Projects › <project>, matching the links actually on the page. */
-export function projectBreadcrumb(project) {
+/** Home › …trail, where each crumb is [name, path] and matches a real page. */
+export function breadcrumbSchema(...trail) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/projects` },
-      {
+    itemListElement: [['Home', ''], ...trail].map(([name, path], index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name,
+      item: `${SITE_URL}${path}`,
+    })),
+  }
+}
+
+/** The projects index as an ordered list of the case studies it shows. */
+export function projectListSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${SITE_URL}/projects`,
+    url: `${SITE_URL}/projects`,
+    name: 'Projects',
+    description: projectsIndex.meta.description,
+    inLanguage: 'en',
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: publishedProjects.map((project, index) => ({
         '@type': 'ListItem',
-        position: 3,
+        position: index + 1,
         name: project.title,
-        item: `${SITE_URL}/projects/${project.slug}`,
-      },
-    ],
+        url: `${SITE_URL}/projects/${project.slug}`,
+      })),
+    },
+  }
+}
+
+/** /about is a page about one person; the Person sits inside it as its subject. */
+export function profilePageSchema() {
+  const { '@context': context, ...person } = personSchema()
+  return {
+    '@context': context,
+    '@type': 'ProfilePage',
+    '@id': `${SITE_URL}/about`,
+    url: `${SITE_URL}/about`,
+    name: `About ${profile.name}`,
+    inLanguage: 'en',
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: person,
   }
 }
 
@@ -209,12 +280,12 @@ export function webSiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': `${SITE_URL}/#website`,
+    '@id': WEBSITE_ID,
     url: SITE_URL,
     name: 'Dhatrii',
-    alternateName: 'Dhatri Patel Digital Solutions',
+    alternateName: 'Dhatrii Digital Solutions',
     inLanguage: 'en',
-    publisher: { '@id': PERSON_ID },
+    publisher: brandRef(),
   }
 }
 
@@ -239,29 +310,11 @@ export function articleSchema(post) {
     image: absolute(`/blog/${post.slug}/opengraph-image`),
     datePublished: post.date,
     dateModified: post.date,
-    author: { '@id': PERSON_ID },
-    publisher: { '@id': PERSON_ID },
+    author: personRef(),
+    publisher: { ...brandRef(), logo: absolute('/favicon.svg') },
     inLanguage: 'en',
     articleSection: post.tag,
     isAccessibleForFree: true,
-  }
-}
-
-/** Home > Blog > <post>, matching the links actually on the page. */
-export function articleBreadcrumb(post) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: post.title,
-        item: `${SITE_URL}/blog/${post.slug}`,
-      },
-    ],
   }
 }
 
@@ -270,15 +323,7 @@ export function articleBreadcrumb(post) {
  * resolve them, so a price in the schema matches the price on the page.
  */
 export function postFaqSchema(post) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: post.faq.map((item) => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: { '@type': 'Answer', text: resolveTokens(item.a) },
-    })),
-  }
+  return faqSchema(post.faq.map((item) => ({ q: item.q, a: resolveTokens(item.a) })))
 }
 
 /** The blog index as a collection of the posts it lists. */
@@ -288,15 +333,15 @@ export function blogListSchema(list) {
     '@type': 'Blog',
     '@id': `${SITE_URL}/blog`,
     url: `${SITE_URL}/blog`,
-    name: `${profile.name} — Writing`,
+    name: `${profile.brand} — Writing`,
     inLanguage: 'en',
-    publisher: { '@id': PERSON_ID },
+    publisher: brandRef(),
     blogPost: list.map((post) => ({
       '@type': 'BlogPosting',
       headline: post.title,
       url: `${SITE_URL}/blog/${post.slug}`,
       datePublished: post.date,
-      author: { '@id': PERSON_ID },
+      author: personRef(),
     })),
   }
 }
@@ -310,10 +355,10 @@ export function servicePageSchema(service) {
     '@type': 'Service',
     '@id': `${url}#service`,
     name: service.title,
-    description: service.intro,
+    description: service.summary,
     serviceType: service.title,
     url,
-    provider: { '@id': BUSINESS_ID },
+    provider: { ...brandRef(), founder: personRef() },
     areaServed: AREA_SERVED,
   }
 }

@@ -8,7 +8,7 @@ import Reveal from '@/components/ui/Reveal'
 import SmartImage from '@/components/ui/SmartImage'
 import JsonLd from '@/components/JsonLd'
 import { buildMetadata } from '@/lib/seo'
-import { projectBreadcrumb, projectSchema } from '@/lib/schema'
+import { breadcrumbSchema, projectSchema } from '@/lib/schema'
 
 /* Statically generated at build time — the set of case studies only changes
    when content.js does. */
@@ -25,10 +25,10 @@ export async function generateMetadata({ params }) {
   const project = findProject(slug)
   if (!project) return {}
 
-  /* "JobZee — Full-Stack Job Portal | Dhatri Patel". The descriptor is written
+  /* "JobZee — Full-Stack Job Portal | Dhatrii". The descriptor is written
      out per project rather than derived from the lowercase tag line, which
      capitalised to "Ai mental health companion" and "Smart agriculture iot". */
-  const title = `${project.title} — ${project.seoDescriptor} | Dhatri Patel`
+  const title = `${project.title} — ${project.seoDescriptor} | Dhatrii`
 
   /* A project without a cover file must not declare an empty og:image — that
      is what shipped a null URL for LearnNova. Omitting the key entirely lets
@@ -62,7 +62,12 @@ export default async function ProjectPage({ params }) {
 
   return (
     <>
-      <JsonLd schema={[projectSchema(project), projectBreadcrumb(project)]} />
+      <JsonLd
+        schema={[
+          projectSchema(project),
+          breadcrumbSchema(['Projects', '/projects'], [project.title, `/projects/${project.slug}`]),
+        ]}
+      />
 
       {/* ------------------------------------------------------------ hero */}
       <section className="section pb-0 pt-36 sm:pt-44" aria-labelledby="project-heading">
@@ -347,7 +352,7 @@ export default async function ProjectPage({ params }) {
           {service && (
             <Reveal delay={0.12} className="mt-4">
               <Link
-                href="/services"
+                href={`/services/${service.slug}`}
                 className="group flex items-center justify-between gap-6 rounded-card border border-accent/35 bg-accent/[0.04] p-6 transition-colors duration-500 hover:bg-accent/[0.08] sm:p-7"
               >
                 <span className="min-w-0">

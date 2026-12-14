@@ -4,7 +4,7 @@ import { Rocket, Store, TrendingUp, Globe } from 'lucide-react'
 import { about, experience, profile, services, whatsappHref } from '@/data/content'
 import JsonLd from '@/components/JsonLd'
 import { buildMetadata } from '@/lib/seo'
-import { personSchema } from '@/lib/schema'
+import { breadcrumbSchema, profilePageSchema } from '@/lib/schema'
 import ArrowButton from '@/components/ui/ArrowButton'
 import Reveal from '@/components/ui/Reveal'
 import SmartImage from '@/components/ui/SmartImage'
@@ -30,7 +30,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Same @id as the home page's Person, so the two describe one entity. */}
-      <JsonLd schema={personSchema()} />
+      <JsonLd schema={[profilePageSchema(), breadcrumbSchema(['About', '/about'])]} />
 
       {/* ------------------------------------------------------------ Intro */}
       <section className="section pt-36 sm:pt-44" aria-labelledby="about-heading">

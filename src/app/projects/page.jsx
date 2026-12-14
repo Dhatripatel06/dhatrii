@@ -1,5 +1,7 @@
 import { publishedProjects, projectsIndex, projectPage } from '@/data/content'
 import { buildMetadata } from '@/lib/seo'
+import { breadcrumbSchema, projectListSchema } from '@/lib/schema'
+import JsonLd from '@/components/JsonLd'
 import ProjectCard from '@/components/ui/ProjectCard'
 import ArrowButton from '@/components/ui/ArrowButton'
 import Reveal from '@/components/ui/Reveal'
@@ -18,6 +20,8 @@ export const metadata = buildMetadata({
 export default function ProjectsIndexPage() {
   return (
     <>
+      <JsonLd schema={[projectListSchema(), breadcrumbSchema(['Projects', '/projects'])]} />
+
       {/* Extra top padding clears the fixed header, which the home page gets
           from its hero instead. */}
       <section className="section pt-36 sm:pt-44" aria-labelledby="projects-heading">
