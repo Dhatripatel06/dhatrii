@@ -20,7 +20,8 @@ All of these are free. Do the first group right after deploying.
 
 ## When content changes
 
-- [ ] Update the matching date in `src/app/sitemap.js`.
+- [ ] Update the matching date in `src/app/sitemap.js`. IndexNow only sends pages dated within the last three days.
+- [ ] After deploying, check the IndexNow run under the repository's Actions tab.
 - [ ] Run `npm run build`, `npm run start` and `npm run verify:seo`.
 
 ## Crawler access
