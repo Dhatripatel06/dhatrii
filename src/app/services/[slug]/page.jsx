@@ -10,6 +10,7 @@ import { buildMetadata } from '@/lib/seo'
 import { breadcrumbSchema, faqSchema, servicePageSchema } from '@/lib/schema'
 import ArrowButton from '@/components/ui/ArrowButton'
 import Reveal from '@/components/ui/Reveal'
+import SmartImage from '@/components/ui/SmartImage'
 
 const findService = (slug) => servicePages.find((service) => service.slug === slug)
 
@@ -99,7 +100,21 @@ export default async function ServiceDetailPage({ params }) {
             </Reveal>
           </div>
 
-          <Reveal className="mt-6 rounded-card border border-line bg-surface p-7 sm:p-9">
+          {service.image && (
+            <Reveal as="figure" className="mx-auto mt-10 max-w-[440px]">
+              <div className="relative aspect-[6/7] overflow-hidden rounded-card">
+                <SmartImage
+                  src={service.image.src}
+                  alt={service.image.alt}
+                  sizes="(min-width: 480px) 440px, 100vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <figcaption className="mt-3 text-center text-xs text-muted">{service.image.caption}</figcaption>
+            </Reveal>
+          )}
+
+          <Reveal className="mt-10 rounded-card border border-line bg-surface p-7 sm:p-9">
             <p className="text-xs uppercase tracking-[0.18em] text-muted">Why businesses ask for this</p>
             <h2 className="mt-4 font-display text-2xl font-bold">Problems it solves</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
