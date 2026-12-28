@@ -49,9 +49,9 @@ export const hero = {
   headline: 'Digital solutions that help businesses build, launch and grow.',
   lede: 'I am Dhatri Patel, the person behind Dhatrii. I personally lead SEO, website and app development, AI integrations, ecommerce, MVPs and custom CRM & ERP projects — collaborating with specialists when a project needs additional expertise.',
   /* Replaces the old star rating. Both halves are countable from this file:
-     `projects` has five entries, and the stack names come from their meta. */
+     `projects` has seven entries, and the stack names come from their meta. */
   proof: {
-    lead: '6 shipped products',
+    lead: '7 shipped products',
     stack: 'SEO · Web · Apps · AI · Ecommerce · CRM & ERP',
   },
   primaryCta: { label: 'Start a Project', href: '#contact' },
@@ -94,7 +94,7 @@ export const journey = {
     {
       eyebrow: 'Work',
       title: 'Projects Done',
-      value: '6',
+      value: '7',
       featured: false,
     },
   ],
@@ -113,13 +113,13 @@ export const projectsIndex = {
   eyebrow: 'Selected work',
   titleLight: 'Selected',
   titleBold: 'Projects',
-  lede: 'Six products, each taken from a blank repository to something people can open. Pick one to read how it was built.',
+  lede: 'Seven products, each taken from a blank repository to something people can open. Pick one to read how it was built.',
   /* States what these are, so the set is not read as a client roster. */
-  note: 'Products I designed and built end to end. Shiftly and One Stop Solution were client collaborations; the rest are personal, academic and hackathon projects, some built with collaborators.',
+  note: 'Products I designed and built end to end. Shiftly, One Stop Solution and Balkavach were client collaborations; the rest are personal, academic and hackathon projects, some built with collaborators.',
   meta: {
     title: 'Projects — Flutter & React Case Studies | Dhatrii',
     description:
-      'Six case studies from Dhatri Patel: Flutter apps, React web platforms and on-device AI, each taken from a blank repository to a working build.',
+      'Seven case studies from Dhatri Patel: Flutter apps, React web platforms and on-device AI, each taken from a blank repository to a working build.',
   },
 }
 
@@ -291,6 +291,82 @@ export const projects = [
         body: 'A live online catalogue that makes exploring products simple for customers and managing listings effortless for the business.',
       },
       links: [{ label: 'View Live Site', href: 'https://one-stop-oss.vercel.app/' }],
+    },
+  },
+  {
+    slug: 'balkavach',
+    seoDescriptor: 'Kids Missions & Parental Control App',
+    published: true,
+    schemaType: 'MobileApplication',
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Android',
+    related: ['shiftly', 'mindheal'],
+    serviceKey: 'flutter',
+    title: 'Balkavach',
+    tags: 'kids missions & parent approvals · flutter, fastapi, firebase',
+    image: '/images/balkavachcover.png',
+    tint: 'accent',
+    href: 'https://play.google.com/store/apps/details?id=com.balkavach.balkavach_app',
+    detail: {
+      lede: 'A family app where parents set and approve missions, and children earn stars, rewards and video time for real-world habits.',
+      problem:
+        'Most kids apps compete for screen time instead of earning it. Parents end up choosing between handing over an unfiltered video feed and saying no, with nothing in between that rewards the things they actually want their children to do.',
+      goal:
+        'Give parents one place to set daily missions, approve the proof and decide what it unlocks, while children get a safe, playful space where every reward is something they earned.',
+      features: [
+        'Daily missions with stars, XP and streaks, each approved by a parent',
+        'Kid-safe videos, quizzes and shorts with a daily time allowance',
+        'Talk to Panda, a voice companion for jokes and fun facts',
+        'Mindful Garden that grows as approved missions add up',
+        'Parent Hub for approvals, rewards, weekly progress and child mode',
+        'English, Hindi and Gujarati throughout the app',
+      ],
+      challenges: [
+        {
+          title: 'Rewards that only a parent can release',
+          body: 'Stars, XP and extra video time are only credited once a parent approves a submission, so the child side of the app can celebrate progress without ever granting itself a reward.',
+        },
+        {
+          title: 'Two very different users on one phone',
+          body: 'A child and a parent often share the same device. Child mode keeps the interface simple and colourful, and stepping back into the parent side is gated, so settings and approvals stay with the adult.',
+        },
+      ],
+      learned:
+        'Building for children is really building for their parents first. Once every reward ran through a parent approval, the child experience could be as playful as it liked, because the trust sat with the adult rather than in the app.',
+      overview: {
+        eyebrow: 'Screen time, earned',
+        heading: 'A kids app that rewards real-world habits',
+        body: 'Balkavach pairs a child app of missions, safe videos and a growing garden with a parent hub that approves every reward. A FastAPI backend keeps stars, streaks and video allowances in one ledger, and a Flutter web admin manages the content behind it.',
+      },
+      phases: [
+        {
+          label: 'Discovery',
+          title: 'Starting from what parents want to approve',
+          body: 'The product began with the parent: which habits they want to build, what proof they need to see and what a finished mission should unlock. The child journey was shaped around those approvals.',
+        },
+        {
+          label: 'Development',
+          title: 'A Flutter app on a FastAPI backend',
+          body: 'One Flutter codebase carries both the child and parent experiences, with Riverpod for state and go_router for navigation. A FastAPI backend handles accounts, missions, rewards and video time, with Firebase Cloud Messaging for notifications.',
+        },
+        {
+          label: 'Strategy',
+          title: 'Launching on the Play Store',
+          body: 'The app shipped to Google Play with store listings and screenshots for both audiences, so a parent can see what the child sees before they install.',
+        },
+      ],
+      meta: [
+        { label: 'Role', value: 'Mobile design and development' },
+        { label: 'Type', value: 'Android app for families' },
+        { label: 'Stack', value: 'Flutter, FastAPI, Firebase' },
+      ],
+      result: {
+        heading: 'The Result',
+        body: 'A live Android app on Google Play where children build daily habits through missions and parents stay in charge of every reward.',
+      },
+      links: [
+        { label: 'View on Google Play', href: 'https://play.google.com/store/apps/details?id=com.balkavach.balkavach_app' },
+      ],
     },
   },
   {
@@ -693,7 +769,7 @@ export const services = {
       ],
       stack: 'Flutter · Dart · Firebase · REST APIs',
       planKey: 'app',
-      caseStudies: ['shiftly', 'mindheal', 'agreecare'],
+      caseStudies: ['balkavach', 'shiftly', 'mindheal', 'agreecare'],
     },
     {
       key: 'web',
@@ -943,6 +1019,18 @@ export const clientTestimonials = {
       role: 'Client',
       quote:
         'Dhatri transformed our product catalogue into a professional, easy-to-use online shopping experience. From product browsing and smart search to WhatsApp ordering and a dedicated admin panel, everything is designed to make managing and exploring products simple. The attention to detail and practical approach made the entire solution valuable for our business.',
+      rating: null,
+      image: null,
+    },
+    {
+      /* Waiting on the client's own words. `quote` stays null until the real
+         review, name and location are in, and `approvedTestimonials` skips
+         an entry without a quote, so nothing shows on the site until then. */
+      name: 'Balkavach client',
+      project: 'Balkavach',
+      location: null,
+      role: 'Client',
+      quote: null,
       rating: null,
       image: null,
     },
