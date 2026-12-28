@@ -1015,7 +1015,7 @@ export const clientTestimonials = {
     {
       name: 'Avinash Babariya',
       project: 'One Stop Solution',
-      location: 'Gujarat, India',
+      location: 'Bhavnagar, India',
       role: 'Client',
       quote:
         'Dhatri transformed our product catalogue into a professional, easy-to-use online shopping experience. From product browsing and smart search to WhatsApp ordering and a dedicated admin panel, everything is designed to make managing and exploring products simple. The attention to detail and practical approach made the entire solution valuable for our business.',
