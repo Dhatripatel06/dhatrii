@@ -211,7 +211,7 @@ export function projectSchema(project) {
     ...(project.image && { image: absolute(project.image) }),
     ...(project.applicationCategory && {
       applicationCategory: project.applicationCategory,
-      operatingSystem: 'Web browser',
+      operatingSystem: project.operatingSystem ?? 'Web browser',
     }),
     creator: personRef(),
     keywords: project.detail.meta.find((item) => item.label === 'Stack')?.value,
