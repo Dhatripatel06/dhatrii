@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
 
@@ -13,7 +13,10 @@ import { EASE } from '@/lib/motion'
  * Client testimonials, directly above the pricing section so a real
  * endorsement is the last thing read before the numbers.
  *
- * One card at a time with prev/next and dot controls. Everything shown is
+ * One card at a time, as a carousel: it moves on by itself every few seconds,
+ * can be swiped on a phone, and has prev/next and dot controls. Autoplay
+ * pauses while the pointer or keyboard focus is inside it, and is off for
+ * anyone who prefers reduced motion. Everything shown is
  * something the person actually said: no star rating, no photograph, no
  * satisfaction percentage and no review count, because none of those were
  * given. The reference layout carries a percentage in its top right; there is
@@ -30,14 +33,53 @@ const initialsOf = (name) =>
     .map((part) => part[0].toUpperCase())
     .join('')
 
+const AUTOPLAY_MS = 6500
+const SWIPE_PX = 60
+
+/* `custom` carries the direction, so the leaving card also slides the right
+   way: AnimatePresence hands the newest direction to the exiting element. */
+const SLIDE = {
+  enter: (dir) => ({ opacity: 0, x: dir * 40 }),
+  center: { opacity: 1, x: 0 },
+  exit: (dir) => ({ opacity: 0, x: dir * -40 }),
+}
+const FADE = { center: { opacity: 1 }, exit: { opacity: 0 } }
+
 export default function ClientsSay() {
   const reduce = useReducedMotion()
   const [index, setIndex] = useState(0)
+  const [direction, setDirection] = useState(1)
+  const [paused, setPaused] = useState(false)
 
   const items = approvedTestimonials
   const count = items.length
   const item = items[index]
-  const step = (delta) => setIndex((current) => (current + delta + count) % count)
+  const step = (delta) => {
+    setDirection(delta >= 0 ? 1 : -1)
+    setIndex((current) => (current + delta + count) % count)
+  }
+  const goTo = (target) => {
+    setDirection(target >= index ? 1 : -1)
+    setIndex(target)
+  }
+
+  /* Autoplay. Restarts whenever the slide changes, so a manual move always
+     gets a full interval before the next automatic one. */
+  useEffect(() => {
+    if (reduce || paused || count < 2) return undefined
+    const timer = setTimeout(() => {
+      setDirection(1)
+      setIndex((current) => (current + 1) % count)
+    }, AUTOPLAY_MS)
+    return () => clearTimeout(timer)
+  }, [index, paused, reduce, count])
+
+  /* A horizontal swipe past the threshold, or a quick flick, changes slide. */
+  const onDragEnd = (_event, { offset, velocity }) => {
+    const swipe = offset.x + velocity.x * 0.2
+    if (swipe < -SWIPE_PX) step(1)
+    else if (swipe > SWIPE_PX) step(-1)
+  }
 
   /* Left/right anywhere in the carousel, so the control is reachable without
      tabbing onto the arrow buttons first. */
@@ -68,6 +110,12 @@ export default function ClientsSay() {
             aria-label="Client testimonials"
             tabIndex={-1}
             onKeyDown={onKeyDown}
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false)
+            }}
             className="relative overflow-hidden rounded-card border border-line bg-surface shadow-card"
           >
             <div
@@ -75,14 +123,20 @@ export default function ClientsSay() {
               className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent/[0.07] blur-3xl"
             />
 
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence mode="wait" initial={false} custom={direction}>
               <motion.figure
                 key={item.name}
-                initial={reduce ? false : { opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                custom={direction}
+                variants={reduce ? FADE : SLIDE}
+                initial={reduce ? false : 'enter'}
+                animate="center"
+                exit="exit"
                 transition={{ duration: 0.35, ease: EASE }}
-                className="relative p-8 sm:p-11"
+                drag={count > 1 ? 'x' : false}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.18}
+                onDragEnd={onDragEnd}
+                className="relative cursor-grab touch-pan-y select-none p-8 active:cursor-grabbing sm:p-11"
               >
                 <figcaption className="flex items-center gap-4">
                   <span
@@ -148,7 +202,7 @@ export default function ClientsSay() {
                     <button
                       key={dot.name}
                       type="button"
-                      onClick={() => setIndex(dotIndex)}
+                      onClick={() => goTo(dotIndex)}
                       aria-label={`Show the testimonial from ${dot.name}`}
                       aria-current={isActive ? 'true' : undefined}
                       className="grid h-8 w-8 place-items-center rounded-full transition-colors duration-300 hover:bg-white/[0.04]"
