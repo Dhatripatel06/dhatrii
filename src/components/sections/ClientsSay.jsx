@@ -64,6 +64,7 @@ export default function ClientsSay() {
 
   const items = approvedTestimonials
   const count = items.length
+  const current = items[index]
   const step = (delta) => {
     setDirection(delta >= 0 ? 1 : -1)
     setIndex((current) => (current + delta + count) % count)
@@ -246,7 +247,7 @@ export default function ClientsSay() {
 
             {/* Announces the change to screen readers without moving focus. */}
             <p aria-live="polite" className="sr-only">
-              Testimonial {index + 1} of {count}, from {item.name}, {item.project}, {item.location}.
+              Testimonial {index + 1} of {count}, from {current.name}, {current.project}, {current.location}.
             </p>
           </div>
         </Reveal>
