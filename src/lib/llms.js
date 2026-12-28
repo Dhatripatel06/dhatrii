@@ -1,4 +1,12 @@
-import { about, brandSummary, faqs, profile, publishedProjects, socials } from '@/data/content'
+import {
+  about,
+  approvedTestimonials,
+  brandSummary,
+  faqs,
+  profile,
+  publishedProjects,
+  socials,
+} from '@/data/content'
 import { publishedPosts } from '@/data/blog'
 import { servicePages } from '@/data/service-pages'
 import { SITE_URL } from './site'
@@ -56,6 +64,22 @@ ${bullets(
   ),
 )}`
 
+/* Clients' own words, as the What Clients Say section shows them. */
+const reviews = () => `## Client reviews
+
+${approvedTestimonials
+  .map(
+    (item) =>
+      `> ${item.quote}\n>\n> — ${[item.name, item.location, item.project && `client for ${item.project}`]
+        .filter(Boolean)
+        .join(', ')}`,
+  )
+  .join('\n\n')}`
+
+/* "A, B and C" */
+const listOf = (items) =>
+  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`
+
 const join = (...parts) => `${parts.join('\n\n')}\n`
 
 export function llmsTxt() {
@@ -70,7 +94,7 @@ ${bullets(
 )}`,
     `## Projects
 
-Shiftly and One Stop Solution were client collaborations. The rest are personal, academic and hackathon projects, some built with collaborators.
+${listOf(approvedTestimonials.map((item) => item.project))} were client collaborations. The rest are personal, academic and hackathon projects, some built with collaborators.
 
 ${bullets(
   publishedProjects.map(
@@ -78,12 +102,19 @@ ${bullets(
       `[${project.title}](${SITE_URL}/projects/${project.slug}): ${project.detail.lede} Stack: ${stackOf(project)}.`,
   ),
 )}`,
+    `## Client reviews
+
+${bullets(
+  approvedTestimonials.map(
+    (item) => `${item.name} (${item.location}), client for ${item.project}: ${item.quote}`,
+  ),
+)}`,
     technologies(),
     articles(),
     `## Main pages
 
 ${bullets([
-  `[Home](${SITE_URL}/): overview, process and frequently asked questions`,
+  `[Home](${SITE_URL}/): overview, process, client reviews and frequently asked questions`,
   `[About ${profile.name}](${SITE_URL}/about): background, working method and tools`,
   `[Services](${SITE_URL}/services): every service`,
   `[Projects](${SITE_URL}/projects): case studies`,
@@ -160,6 +191,7 @@ Links:
 ${bullets(detail.links.map((link) => `${link.label}: ${link.href}`))}`,
   )
   .join('\n\n')}`,
+    reviews(),
     `## Frequently asked questions
 
 ${faqText(faqs.items)}`,

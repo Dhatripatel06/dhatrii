@@ -162,7 +162,7 @@ export default function Contact() {
               </h2>
 
               <ul className="mt-7 flex gap-2.5">
-                {socials.slice(0, 3).map((social) => {
+                {socials.map((social) => {
                   const Icon = socialIcon(social.icon)
                   return (
                     <li key={social.label}>
@@ -170,7 +170,7 @@ export default function Contact() {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${profile.name} on ${social.label}`}
+                        aria-label={`${social.entity === 'brand' ? profile.brand : profile.name} on ${social.label}`}
                         className="grid h-11 w-11 place-items-center rounded-full border border-line bg-white/[0.05] text-text transition-colors duration-300 hover:border-accent/40 hover:text-accent"
                       >
                         <Icon size={17} strokeWidth={2} aria-hidden="true" />

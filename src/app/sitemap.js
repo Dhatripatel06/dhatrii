@@ -28,9 +28,9 @@ export default function sitemap() {
   const newestPost = publishedPosts.map((post) => post.date).sort().at(-1)
 
   const routes = [
-    { path: '', lastModified: '2026-12-14', changeFrequency: 'monthly', priority: 1 },
+    { path: '', lastModified: '2026-12-28', changeFrequency: 'monthly', priority: 1 },
     { path: '/services', lastModified: SERVICES_UPDATED, changeFrequency: 'monthly', priority: 0.9 },
-    { path: '/projects', lastModified: '2026-11-26', changeFrequency: 'monthly', priority: 0.8 },
+    { path: '/projects', lastModified: '2026-12-28', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/blog', lastModified: newestPost, changeFrequency: 'monthly', priority: 0.7 },
     {
       path: '/about',
