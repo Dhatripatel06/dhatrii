@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
 
 import { approvedTestimonials, clientTestimonials } from '@/data/content'
@@ -21,6 +21,12 @@ import { EASE } from '@/lib/motion'
  * satisfaction percentage and no review count, because none of those were
  * given. The reference layout carries a percentage in its top right; there is
  * deliberately no equivalent here.
+ *
+ * Every review is in the page's HTML, not only the one on show. Search engines
+ * and AI assistants read the served HTML without running the carousel, so a
+ * review that existed only after a click would be invisible to them. The
+ * hidden cards are inert and hidden from screen readers, exactly as an
+ * unmounted card was.
  */
 
 /* "Vishrut Donda" -> "VD". Decorative: the name is rendered as text beside it,
@@ -36,14 +42,19 @@ const initialsOf = (name) =>
 const AUTOPLAY_MS = 6500
 const SWIPE_PX = 60
 
-/* `custom` carries the direction, so the leaving card also slides the right
-   way: AnimatePresence hands the newest direction to the exiting element. */
+/* `custom` carries the direction. The card coming in starts from the side it
+   travels from and waits for the leaving card to clear; the leaving card
+   slides out the other way. */
+const ENTER = { duration: 0.35, ease: EASE, delay: 0.2 }
+const LEAVE = { duration: 0.35, ease: EASE }
 const SLIDE = {
-  enter: (dir) => ({ opacity: 0, x: dir * 40 }),
-  center: { opacity: 1, x: 0 },
-  exit: (dir) => ({ opacity: 0, x: dir * -40 }),
+  center: (dir) => ({ opacity: 1, x: [dir * 40, 0], transition: ENTER }),
+  exit: (dir) => ({ opacity: 0, x: dir * -40, transition: LEAVE }),
 }
-const FADE = { center: { opacity: 1 }, exit: { opacity: 0 } }
+const FADE = {
+  center: { opacity: 1, transition: ENTER },
+  exit: { opacity: 0, transition: LEAVE },
+}
 
 export default function ClientsSay() {
   const reduce = useReducedMotion()
@@ -53,7 +64,6 @@ export default function ClientsSay() {
 
   const items = approvedTestimonials
   const count = items.length
-  const item = items[index]
   const step = (delta) => {
     setDirection(delta >= 0 ? 1 : -1)
     setIndex((current) => (current + delta + count) % count)
@@ -123,66 +133,73 @@ export default function ClientsSay() {
               className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent/[0.07] blur-3xl"
             />
 
-            <AnimatePresence mode="wait" initial={false} custom={direction}>
-              <motion.figure
-                key={item.name}
-                custom={direction}
-                variants={reduce ? FADE : SLIDE}
-                initial={reduce ? false : 'enter'}
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.35, ease: EASE }}
-                drag={count > 1 ? 'x' : false}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.18}
-                onDragEnd={onDragEnd}
-                className="relative cursor-grab touch-pan-y select-none p-8 active:cursor-grabbing sm:p-11"
-              >
-                <figcaption className="flex items-center gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-accent/40 bg-bg/60 font-display text-lg font-bold tracking-tight text-accent sm:h-16 sm:w-16 sm:text-xl"
-                  >
-                    {initialsOf(item.name)}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-display text-lg font-bold tracking-[-0.02em] sm:text-xl">
-                      {item.name}
+            {/* The card on show sets the height; the others sit on top of it,
+                out of the flow, until their turn. */}
+            {items.map((item, itemIndex) => {
+              const isActive = itemIndex === index
+              return (
+                <motion.figure
+                  key={item.name}
+                  aria-hidden={isActive ? undefined : true}
+                  inert={!isActive}
+                  custom={direction}
+                  variants={reduce ? FADE : SLIDE}
+                  initial={false}
+                  animate={isActive ? 'center' : 'exit'}
+                  drag={isActive && count > 1 ? 'x' : false}
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.18}
+                  onDragEnd={onDragEnd}
+                  className={`cursor-grab touch-pan-y select-none p-8 active:cursor-grabbing sm:p-11 ${
+                    isActive ? 'relative' : 'pointer-events-none absolute inset-x-0 top-0'
+                  }`}
+                >
+                  <figcaption className="flex items-center gap-4">
+                    <span
+                      aria-hidden="true"
+                      className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-accent/40 bg-bg/60 font-display text-lg font-bold tracking-tight text-accent sm:h-16 sm:w-16 sm:text-xl"
+                    >
+                      {initialsOf(item.name)}
                     </span>
-                    <span className="mt-1 block text-sm text-muted">
-                      {[item.project, item.location].filter(Boolean).join(' · ')}
+                    <span className="min-w-0">
+                      <span className="block font-display text-lg font-bold tracking-[-0.02em] sm:text-xl">
+                        {item.name}
+                      </span>
+                      <span className="mt-1 block text-sm text-muted">
+                        {[item.project, item.location].filter(Boolean).join(' · ')}
+                      </span>
                     </span>
-                  </span>
-                </figcaption>
+                  </figcaption>
 
-                <blockquote className="mt-9 text-center">
-                  <span
-                    aria-hidden="true"
-                    className="block font-display text-5xl leading-none text-muted/40"
-                  >
-                    &rdquo;
-                  </span>
-                  <p className="mt-4 text-pretty text-[clamp(1.05rem,2.4vw,1.4rem)] font-medium leading-[1.5]">
-                    {item.quote}
-                  </p>
-                </blockquote>
+                  <blockquote className="mt-9 text-center">
+                    <span
+                      aria-hidden="true"
+                      className="block font-display text-5xl leading-none text-muted/40"
+                    >
+                      &rdquo;
+                    </span>
+                    <p className="mt-4 text-pretty text-[clamp(1.05rem,2.4vw,1.4rem)] font-medium leading-[1.5]">
+                      {item.quote}
+                    </p>
+                  </blockquote>
 
-                {/* Only ever rendered when the person actually gave a rating. */}
-                {typeof item.rating === 'number' && (
-                  <div className="mt-7 flex justify-center gap-1 text-accent">
-                    {Array.from({ length: item.rating }).map((_, starIndex) => (
-                      <Star
-                        key={starIndex}
-                        size={16}
-                        fill="currentColor"
-                        strokeWidth={0}
-                        aria-hidden="true"
-                      />
-                    ))}
-                  </div>
-                )}
-              </motion.figure>
-            </AnimatePresence>
+                  {/* Only ever rendered when the person actually gave a rating. */}
+                  {typeof item.rating === 'number' && (
+                    <div className="mt-7 flex justify-center gap-1 text-accent">
+                      {Array.from({ length: item.rating }).map((_, starIndex) => (
+                        <Star
+                          key={starIndex}
+                          size={16}
+                          fill="currentColor"
+                          strokeWidth={0}
+                          aria-hidden="true"
+                        />
+                      ))}
+                    </div>
+                  )}
+                </motion.figure>
+              )
+            })}
 
             {/* Controls only exist when there is more than one to move between. */}
             {count > 1 && (

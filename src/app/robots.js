@@ -15,11 +15,27 @@ import { SITE_URL } from '@/lib/site'
  */
 const PRIVATE = '/api/'
 
-/** Build the index behind Google, Bing, ChatGPT search, Claude and Perplexity. */
-const SEARCH = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']
+/** Build the index behind Google, Bing, ChatGPT search, Claude, Perplexity,
+    Apple (Siri and Spotlight), Amazon (Alexa) and DuckDuckGo's assistant. */
+const SEARCH = [
+  'Googlebot',
+  'Bingbot',
+  'OAI-SearchBot',
+  'Claude-SearchBot',
+  'PerplexityBot',
+  'Applebot',
+  'Amazonbot',
+  'DuckAssistBot',
+]
 
 /** Fetch one page because a person asked an assistant about it. */
-const USER_REQUESTED = ['ChatGPT-User', 'Claude-User', 'Perplexity-User']
+const USER_REQUESTED = [
+  'ChatGPT-User',
+  'Claude-User',
+  'Perplexity-User',
+  'MistralAI-User',
+  'Meta-ExternalFetcher',
+]
 
 /** Collect pages for model training or grounding, not for search ranking. */
 const TRAINING = [

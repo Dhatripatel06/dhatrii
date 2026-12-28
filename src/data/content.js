@@ -1079,6 +1079,19 @@ export const faqs = {
       a: 'Three kinds come up most often: startups that need a first version built and shipped, growing businesses that have outgrown spreadsheets and manual processes, and local businesses in Bhavnagar, Rajkot and Ahmedabad that need a website customers can find and contact them from.',
     },
     {
+      q: 'Is Dhatrii an agency or a freelancer?',
+      a: 'Dhatrii is an independent practice rather than an agency. Dhatri Patel scopes, designs and builds each project directly, so the person you brief is the person doing the work, and specialist collaborators join only when a project needs extra expertise.',
+    },
+    {
+      /* Mirrors about.stack, which is declared further down this file. */
+      q: 'What technologies does Dhatrii use?',
+      a: 'Flutter and Dart for mobile apps; React, Next.js and Tailwind CSS for websites and web apps; Firebase, Firestore, Node and REST APIs for data and accounts; ONNX Runtime, TensorFlow Lite and ML Kit for on-device AI; and Figma for design.',
+    },
+    {
+      q: 'Can Dhatrii build one app for both Android and iPhone?',
+      a: 'Yes. Apps are built in Flutter, so one codebase serves both Android and iOS, and store submission support is included, using store accounts in your name. Balkavach, a family app built this way, is live on Google Play.',
+    },
+    {
       q: 'How do I start a project with Dhatrii?',
       a: `Send a message through the contact form on this page, on WhatsApp, or to ${profile.email}. The first conversation is free. After it you get the scope, timeline and a fixed price in writing, and nothing begins until you approve them.`,
     },
@@ -1327,8 +1340,14 @@ export const servicesPage = {
   note: 'Not sure which one fits? Describe the problem and I will tell you which of these it is — or that you do not need me at all.',
 }
 
+/* The Dhatrii listing on Google Search and Maps. The Organization schema also
+   names it as the business's map (hasMap), so the site and the listing confirm
+   each other. */
+export const GOOGLE_BUSINESS_PROFILE = 'https://share.google/Zky434xVokqjCZCpm'
+
 /* `entity` says whose profile each one is. GitHub and LinkedIn are Dhatri's
-   personal accounts; the Instagram handle is the Dhatrii brand. The structured
+   personal accounts; the Instagram handle and the Google Business Profile are
+   the Dhatrii brand. The structured
    data needs that distinction — claiming one profile for both would tell a
    search engine the person and the business are the same thing. */
 export const socials = [
@@ -1349,5 +1368,12 @@ export const socials = [
     label: 'Instagram',
     entity: 'brand',
     href: 'https://www.instagram.com/dhatrii.tech',
+  },
+  {
+    icon: 'MapPin',
+    label: 'Google Business Profile',
+    entity: 'brand',
+    /* The share link Dhatri gave for the Dhatrii listing on Google. */
+    href: GOOGLE_BUSINESS_PROFILE,
   },
 ]

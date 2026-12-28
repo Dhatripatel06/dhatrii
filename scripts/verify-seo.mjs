@@ -137,7 +137,15 @@ for (const loc of locs) {
           fail(path, `FAQ answer not in HTML: ${node.name}`)
       }
       if (node['@type'] === 'BlogPosting' && !node.author?.name) fail(path, 'article author has no name')
-      if (node.aggregateRating || node.review) fail(path, 'rating or review markup')
+      /* No client gave a star rating, so none may be claimed. A review is
+         allowed only when its words and its author are in the served HTML. */
+      if (node.aggregateRating || node.reviewRating) fail(path, 'rating markup')
+      if (node['@type'] === 'Review') {
+        if (!node.author?.name || !text.includes(squash(node.author.name)))
+          fail(path, `review author not on page: ${node.author?.name}`)
+        if (!node.reviewBody || !text.includes(squash(node.reviewBody)))
+          fail(path, `review text not in HTML: ${node.author?.name}`)
+      }
     })
   }
 

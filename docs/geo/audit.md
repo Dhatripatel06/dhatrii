@@ -57,3 +57,16 @@ Scored by judgement against the criteria below. It measures readiness, not ranki
 | Independent mentions | 10 | 3 | 3 | Few third-party sources |
 | Measured visibility | 10 | 0 | 0 | No appearance in the baseline searches |
 | **Total** | **100** | **53** | **76** | |
+
+## Update, 28 December 2026: AEO and GEO follow-up
+
+Branch `feat/aeo-geo-reviews`, from `main` (c72d339), after Balkavach and the client reviews were added.
+
+| Finding | Change |
+| --- | --- |
+| Three real client reviews were on the page with no structured data, and the carousel put only the first one in the served HTML. | Every review is now in the HTML (the hidden cards are inert and hidden from screen readers). The home page Organization carries a `review` for each, word for word, with no rating. `verify:seo` now allows reviews only when their text and author are in the HTML, and still fails on any rating. |
+| `/llms.txt` named only Shiftly and One Stop Solution as client work and had no reviews. | The client list comes from the reviews, and both files have a Client reviews section. |
+| The Google Business Profile was not linked from the site. | Added to the brand's profiles (contact card, footer, menu, `sameAs`) and as the Organization's `hasMap`. |
+| Common assistant questions had no direct answer: agency or freelancer, which technologies, one app for Android and iPhone. | Three FAQ entries, written from facts the site already states; the FAQPage markup follows automatically. |
+| Apple, Amazon, DuckDuckGo, Mistral and Meta fetchers were covered only by the `*` group. | Named in the search and user-request groups. No change to what any crawler may read. |
+| Sitemap dates for `/` and `/projects` were older than the latest content. | Set to 28 December 2026. |

@@ -82,7 +82,7 @@ export default function Footer({ serviceLinks = [] }) {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${profile.name} on ${social.label}`}
+                    aria-label={`${social.entity === 'brand' ? profile.brand : profile.name} on ${social.label}`}
                     className="grid h-11 w-11 place-items-center rounded-full border border-line bg-white/[0.03] text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent"
                   >
                     <Icon size={18} strokeWidth={2} aria-hidden="true" />

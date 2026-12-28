@@ -1,7 +1,9 @@
 import { SITE_URL } from './site'
 import { absolute } from './seo'
 import {
+  GOOGLE_BUSINESS_PROFILE,
   about,
+  approvedTestimonials,
   brandSummary,
   faqs,
   pricing,
@@ -21,8 +23,12 @@ import { servicePages } from '@/data/service-pages'
  * asserted that a visitor cannot also read on the page.
  *
  * Deliberately absent, and to stay absent: aggregateRating, reviewCount,
- * award, and any client, employer or customer relationship. None of those are
- * evidenced anywhere in this repository.
+ * reviewRating and award. No client gave a star rating, and none is shown.
+ *
+ * Client reviews are the one relationship the site does evidence: each entry
+ * in `approvedTestimonials` is a client's own words, rendered in the Client
+ * Reviews section on the home page. They are marked up there, word for word,
+ * and nowhere else.
  */
 
 /* Stable @ids let the graphs on different pages refer to one another instead of
@@ -128,7 +134,30 @@ function displayedPriceRange() {
  * Per-offer priceSpecification is gone entirely — services are not individually
  * priced anywhere visible, and schema must not itemise what the site does not.
  */
-export function professionalServiceSchema({ includePricing = false } = {}) {
+/**
+ * Client reviews, exactly as the What Clients Say carousel shows them. There is
+ * no reviewRating because nobody gave one; Google shows no stars for a
+ * business's reviews of itself anyway, so these are here for assistants and
+ * search engines to read who the clients were and what they said.
+ */
+function clientReviews() {
+  return approvedTestimonials.map((item) => ({
+    '@type': 'Review',
+    author: {
+      '@type': 'Person',
+      name: item.name,
+      ...(item.location && { address: item.location }),
+    },
+    reviewBody: item.quote,
+    ...(item.project && { about: { '@type': 'CreativeWork', name: item.project } }),
+  }))
+}
+
+/**
+ * `includeReviews` gates the client reviews the same way: only the home page
+ * renders them, so only its graph carries them.
+ */
+export function professionalServiceSchema({ includePricing = false, includeReviews = false } = {}) {
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'ProfessionalService'],
@@ -153,8 +182,10 @@ export function professionalServiceSchema({ includePricing = false } = {}) {
     areaServed: AREA_SERVED,
     founder: personRef(),
     ...(includePricing && { priceRange: displayedPriceRange() }),
+    ...(includeReviews && approvedTestimonials.length > 0 && { review: clientReviews() }),
     currenciesAccepted: 'INR, USD',
     sameAs: sameAsFor('brand'),
+    hasMap: GOOGLE_BUSINESS_PROFILE,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Digital solutions and software development services',

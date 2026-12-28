@@ -25,10 +25,11 @@ export default function HomePage() {
     <>
       {/* The identity graph lives here rather than in the layout: stamping a
           Person onto every case study describes the wrong entity for that page.
-          FAQPage is here and only here, because the FAQ accordion it mirrors is
-          rendered on this page and nowhere else. */}
+          FAQPage and the client reviews are here and only here, because the FAQ
+          accordion and the What Clients Say carousel they mirror are rendered on
+          this page and nowhere else. */}
       <JsonLd
-        schema={[webSiteSchema(), personSchema(), professionalServiceSchema({ includePricing: false }), faqSchema()]}
+        schema={[webSiteSchema(), personSchema(), professionalServiceSchema({ includePricing: false, includeReviews: true }), faqSchema()]}
       />
 
       <Hero />
