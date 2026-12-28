@@ -1023,14 +1023,12 @@ export const clientTestimonials = {
       image: null,
     },
     {
-      /* Waiting on the client's own words. `quote` stays null until the real
-         review, name and location are in, and `approvedTestimonials` skips
-         an entry without a quote, so nothing shows on the site until then. */
-      name: 'Balkavach client',
+      name: 'Ajaysinh Jadeja',
       project: 'Balkavach',
-      location: null,
+      location: 'Jamnagar, India',
       role: 'Client',
-      quote: null,
+      quote:
+        "I had a very good experience working with Dhatri Patel on my BALKAVACH project. I don't know much about technology, but she understood my ideas and explained things to me in a simple way. She worked hard to make the application according to my requirements and was always ready to help whenever I had questions or changes. I really appreciate her patience, dedication and support throughout the project. I am happy with her work and would definitely recommend her to others.",
       rating: null,
       image: null,
     },
