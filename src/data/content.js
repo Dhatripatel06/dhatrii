@@ -1377,4 +1377,16 @@ export const socials = [
     /* The share link Dhatri gave for the Dhatrii listing on Google. */
     href: GOOGLE_BUSINESS_PROFILE,
   },
+  {
+    icon: 'Briefcase',
+    label: 'Truelancer',
+    entity: 'person',
+    href: 'https://www.truelancer.com/freelancer/dhatripatel9',
+  },
+  {
+    icon: 'Briefcase',
+    label: 'Freelancermap',
+    entity: 'person',
+    href: 'https://www.freelancermap.com/profile/dhatri-patel',
+  },
 ]
