@@ -17,7 +17,9 @@ export const metadata = buildMetadata({
   type: 'profile',
   /* Dhatri's own photo, so a shared /about link and any tool reading the page
      show her face beside her name. */
-  images: [{ url: about.image.src, width: 593, height: 597, alt: about.image.alt }],
+  images: [
+    { url: profile.photo, width: 1254, height: 1254, alt: `${profile.name}, founder of ${profile.brand}` },
+  ],
 })
 
 const AUDIENCE_ICONS = { Rocket, Store, TrendingUp }
