@@ -86,6 +86,29 @@ const KNOWS_ABOUT = [
   'Custom business software',
 ]
 
+/* Dhatri's own photos on the site: the hero portrait and the About page
+   banner. Naming her in each ImageObject tells search engines and AI tools
+   which face belongs to the name, so they stop borrowing a photo of someone
+   else who happens to share it. */
+const founderPhotos = () => [
+  {
+    '@type': 'ImageObject',
+    '@id': `${SITE_URL}/#dhatri-portrait`,
+    url: absolute(profile.portrait),
+    contentUrl: absolute(profile.portrait),
+    caption: `${profile.name}, founder of ${profile.brand}`,
+    name: profile.name,
+  },
+  {
+    '@type': 'ImageObject',
+    '@id': `${SITE_URL}/#dhatri-founder-banner`,
+    url: absolute(about.image.src),
+    contentUrl: absolute(about.image.src),
+    caption: about.image.alt,
+    name: profile.name,
+  },
+]
+
 export function personSchema() {
   return {
     '@context': 'https://schema.org',
@@ -93,7 +116,7 @@ export function personSchema() {
     '@id': PERSON_ID,
     name: profile.name,
     url: `${SITE_URL}/about`,
-    image: absolute(profile.portrait),
+    image: founderPhotos(),
     jobTitle: 'Founder and Digital Solutions Provider',
     worksFor: brandRef(),
     description:
@@ -304,6 +327,7 @@ export function profilePageSchema() {
     url: `${SITE_URL}/about`,
     name: `About ${profile.name}`,
     image: absolute(about.image.src),
+    primaryImageOfPage: { '@id': `${SITE_URL}/#dhatri-founder-banner` },
     inLanguage: 'en',
     isPartOf: { '@id': WEBSITE_ID },
     mainEntity: person,
