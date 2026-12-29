@@ -14,14 +14,14 @@ export const profile = {
   whatsapp: '916355506411', // country code + number, digits only
   location: 'Bhavnagar, Gujarat, India',
   serviceAreas: ['Bhavnagar', 'Rajkot', 'Ahmedabad', 'Remote worldwide'],
-  portrait: '/images/portrait-illustration.png',
+  portrait: '/images/dhatri-patel-portrait-illustration.jpg',
 }
 
 /* The one description of the business. The home FAQ, the Organization schema and
    /llms.txt all read this string, so search engines and AI assistants meet the
    same sentence wherever they find Dhatrii described. */
 export const brandSummary =
-  'Dhatrii is an independent digital solutions practice founded and run by Dhatri Patel, based in Bhavnagar, Gujarat, India. It provides SEO, website development, custom software and web applications, Flutter mobile apps, AI integration, MVP development, ecommerce development and custom CRM & ERP software for startups and businesses in India and remotely worldwide.'
+  'Dhatrii is an independent digital solutions practice founded and run by Dhatri Patel, based in Bhavnagar, Gujarat, India. It provides SEO, website development, custom software and web applications, Flutter mobile apps, AI integration and consulting, MVP development, ecommerce development and custom CRM & ERP software for startups and businesses in India and remotely worldwide.'
 
 /* Every contact CTA on the page opens WhatsApp with this message already
    typed, so there is a single place to change the wording. */
@@ -159,7 +159,7 @@ export const projects = [
     serviceKey: 'web',
     title: 'JobZee',
     tags: 'full-stack job portal · react, node, socket.io',
-    image: '/images/jobzeecover.png',
+    image: '/images/jobzee-cover.jpg',
     tint: 'indigo',
     href: 'https://jobzee-two.vercel.app/',
     detail: {
@@ -223,7 +223,7 @@ export const projects = [
   },
   {
     slug: 'one-stop-solution',
-    seoDescriptor: 'Product Catalogue & WhatsApp Ordering Platform',
+    seoDescriptor: 'WhatsApp Ordering Catalogue',
     published: true,
     schemaType: 'WebApplication',
     applicationCategory: 'BusinessApplication',
@@ -231,7 +231,7 @@ export const projects = [
     serviceKey: 'web',
     title: 'One Stop Solution',
     tags: 'product catalogue & ordering · web app, smart search, whatsapp',
-    image: '/images/One Stop Solution Laptop Showcase.png',
+    image: '/images/one-stop-solution-cover.jpg',
     tint: 'accent',
     href: 'https://one-stop-oss.vercel.app/',
     detail: {
@@ -303,7 +303,7 @@ export const projects = [
     serviceKey: 'flutter',
     title: 'AgreeCare',
     tags: 'smart agriculture iot · flutter, firebase, getx',
-    image: '/images/agreecarecover.png',
+    image: '/images/agreecare-cover.jpg',
     tint: 'emerald',
     href: 'https://github.com/hetvidudhela/Agricare',
     detail: {
@@ -375,7 +375,7 @@ export const projects = [
     serviceKey: 'flutter',
     title: 'MindHeal',
     tags: 'ai mental health companion · flutter, onnx, ml kit',
-    image: '/images/mindheal.png',
+    image: '/images/mindheal-cover.jpg',
     tint: 'violet',
     href: 'https://github.com/Dhatripatel06/MindHeal_org',
     detail: {
@@ -455,7 +455,7 @@ export const projects = [
     serviceKey: 'web',
     title: 'LearnNova',
     tags: 'elearning platform · react, tailwind, rest apis',
-    image: '/images/learnnova.png',
+    image: '/images/learnnova-cover.jpg',
     tint: 'neutral',
     href: 'https://github.com/isha-gohel181/Learn_nova',
     detail: {
@@ -527,7 +527,7 @@ export const projects = [
     serviceKey: 'flutter',
     title: 'Shiftly',
     tags: 'shift management platform · flutter, firestore, hive',
-    image: '/images/shiftlycover.png',
+    image: '/images/shiftly-cover.jpg',
     tint: 'accent',
     href: 'https://github.com/Dhatripatel06/shift_manager',
     detail: {
@@ -608,7 +608,7 @@ export const projects = [
     serviceKey: 'flutter',
     title: 'Balkavach',
     tags: 'kids missions & parent approvals · flutter, fastapi, firebase',
-    image: '/images/balkavachcover.png',
+    image: '/images/balkavach-cover.jpg',
     tint: 'accent',
     href: 'https://play.google.com/store/apps/details?id=com.balkavach.balkavach_app',
     detail: {
@@ -1131,6 +1131,7 @@ export const contact = {
     'Web application or portal',
     'Mobile app (Android + iOS)',
     'AI integration or automation',
+    'AI consulting',
     'MVP or startup product',
     'Ecommerce website or store',
     'CRM or ERP software',
@@ -1324,7 +1325,7 @@ export const servicesPage = {
   meta: {
     title: 'Digital Services | SEO, Web, Apps, AI, Ecommerce & CRM | Dhatrii',
     description:
-      'Explore Dhatrii services led by Dhatri Patel: SEO, website and web app development, Flutter apps, AI integration, MVPs, ecommerce and custom CRM & ERP software.',
+      'Explore Dhatrii services led by Dhatri Patel: SEO, websites, web apps, Flutter apps, AI integration and consulting, MVPs, ecommerce and custom CRM & ERP.',
   },
   eyebrow: 'Services',
   titleLight: 'What I can',

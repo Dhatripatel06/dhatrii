@@ -152,12 +152,12 @@ placeholders, so the layout never collapses.
 Currently present:
 
 ```
-public/images/portrait-illustration.png   # hero portrait, 4:5
-public/images/jobzeecover.png             # project card
-public/images/agreecarecover.png          # project card
-public/images/mindheal.png                # project card
-public/images/learnnova.png               # project card
-public/images/shiftlycover.png            # project card
+public/images/dhatri-patel-portrait-illustration.jpg   # hero portrait, 4:5
+public/images/jobzee-cover.jpg             # project card
+public/images/agreecare-cover.jpg          # project card
+public/images/mindheal-cover.jpg                # project card
+public/images/learnnova-cover.jpg               # project card
+public/images/shiftly-cover.jpg            # project card
 ```
 
 There is no social-card file to add. The 1200x630 Open Graph image is

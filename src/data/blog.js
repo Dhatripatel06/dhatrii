@@ -44,7 +44,7 @@ export const blogIndex = {
   meta: {
     title: 'Blog — Notes on Building Apps & Websites | Dhatrii',
     description:
-      'Practical writing on what websites and apps cost, choosing between Flutter and React Native, on-device AI, offline-first apps, and who owns your code when a project ends.',
+      'Practical writing on website and app costs, Flutter vs React Native, on-device AI, offline-first apps and who owns your code after a project ends.',
   },
   empty: 'Nothing published yet.',
 }
@@ -56,7 +56,7 @@ const ARTICLES = [
     published: true,
     title: 'What Does a Business Website Cost in Gujarat in 2026?',
     description:
-      'Why the same website brief gets wildly different quotes, what actually drives the price, and the questions to ask before you pay anyone — including my own starting range.',
+      'Why the same website brief gets very different quotes, what drives the price, and what to ask before you pay anyone, including my own starting range.',
     date: '2026-09-01',
     readingTime: '9 min read',
     tag: 'Pricing',
@@ -224,7 +224,7 @@ const ARTICLES = [
     published: true,
     title: 'Flutter vs React Native for an Indian Startup MVP',
     description:
-      'An honest comparison for founders choosing a cross-platform framework for a first release — what genuinely differs, what does not matter as much as you think, and how to decide.',
+      'An honest comparison for founders choosing a cross-platform framework for a first release: what really differs, what matters less, and how to decide.',
     date: '2026-09-03',
     readingTime: '11 min read',
     tag: 'Engineering',
@@ -691,6 +691,8 @@ const ARTICLES = [
     slug: 'offline-first-mobile-apps',
     published: true,
     title: 'Building an App That Keeps Working When the Signal Drops',
+    /* The page title adds " | Dhatrii"; the full headline would run past 65. */
+    metaTitle: 'An App That Keeps Working When the Signal Drops',
     description:
       'Why "handles offline" is usually bolted on and fails, what offline-first actually changes about the architecture, and how to decide whether your app needs it.',
     date: '2026-09-09',

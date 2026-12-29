@@ -80,6 +80,7 @@ const KNOWS_ABOUT = [
   'MVP development',
   'UI/UX design',
   'On-device machine learning',
+  'AI consulting',
   'Technical SEO',
   'Ecommerce development',
   'Custom business software',

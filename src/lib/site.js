@@ -12,7 +12,7 @@ export const GOOGLE_SITE_VERIFICATION = 'v_Wz9FnZe4mZ1Y4I6yH0K_Yt5OOSX-gA0soFBzo
 export const SITE_TITLE = 'Dhatrii | Digital Solutions & Software Development India'
 
 export const SITE_DESCRIPTION =
-  'Dhatrii, operated by Dhatri Patel, provides SEO, website and app development, AI integration, ecommerce and custom business software for clients in India and worldwide.'
+  'Dhatrii, run by Dhatri Patel in Gujarat, India, builds websites, apps, ecommerce and custom software, and offers SEO and AI consulting, for clients worldwide.'
 
 // The social card is generated at build time by app/opengraph-image.js rather
 // than being served from /public, so there is no OG image path to export.

@@ -70,3 +70,11 @@ Branch `feat/aeo-geo-reviews`, from `main` (c72d339), after Balkavach and the cl
 | Common assistant questions had no direct answer: agency or freelancer, which technologies, one app for Android and iPhone. | Three FAQ entries, written from facts the site already states; the FAQPage markup follows automatically. |
 | Apple, Amazon, DuckDuckGo, Mistral and Meta fetchers were covered only by the `*` group. | Named in the search and user-request groups. No change to what any crawler may read. |
 | Sitemap dates for `/` and `/projects` were older than the latest content. | Set to 28 December 2026. |
+
+## Update, 29 December 2026: AI consulting page, images and lengths
+
+- New service page `/services/ai-consulting` (use-case review, feasibility, tool and model choice, written build plan), picked up by the sitemap, the Organization's offer catalogue, the footer, `/services` and both llms files. "AI consulting" added to the business summary, the site description, the Person's `knowsAbout` and the contact form's project types.
+- Project covers and the portrait were 1.5 to 1.9 MB PNGs and are now JPEGs of 125 to 196 KB at the same size, with descriptive file names. This closes the share-image open item.
+- Every title is now 65 characters or fewer and every description 165 or fewer. A post can set `metaTitle` when its headline is too long for a page title.
+- `verify:seo`: 28 pages, 74 JSON-LD items, no failures and no warnings.
+- Off-site, still open: dhatrii.me did not appear in web search for its own name on 29 December, and an older portfolio on Vercel (no link to dhatrii.me) did.
