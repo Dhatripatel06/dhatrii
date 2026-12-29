@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
   if (!post) return {}
 
   return buildMetadata({
-    title: `${post.title} | Dhatrii`,
+    title: `${post.metaTitle ?? post.title} | Dhatrii`,
     description: post.description,
     path: `/blog/${post.slug}`,
     type: 'article',
