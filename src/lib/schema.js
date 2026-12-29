@@ -341,7 +341,9 @@ export function webSiteSchema() {
     '@id': WEBSITE_ID,
     url: SITE_URL,
     name: 'Dhatrii',
-    alternateName: 'Dhatrii Digital Solutions',
+    /* "Dhatrii" reads to search engines like a misspelling of other words, so
+       the domain is given as a second name Google can show for the site. */
+    alternateName: ['dhatrii.me', 'Dhatrii Digital Solutions'],
     inLanguage: 'en',
     publisher: brandRef(),
   }
