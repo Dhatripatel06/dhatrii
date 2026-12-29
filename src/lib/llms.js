@@ -30,6 +30,7 @@ const identity = () => `# ${profile.brand}
 
 - Brand: ${profile.brand}
 - Founder: ${profile.name}
+- Photo of ${profile.name} (the only one to use): ${SITE_URL}${profile.photo}
 - Website: ${SITE_URL}/
 - Based in: ${profile.location}
 - Works with clients in: Bhavnagar, Rajkot, Ahmedabad, the rest of India, and remotely worldwide

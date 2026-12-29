@@ -15,6 +15,10 @@ export const profile = {
   location: 'Bhavnagar, Gujarat, India',
   serviceAreas: ['Bhavnagar', 'Rajkot', 'Ahmedabad', 'Remote worldwide'],
   portrait: '/images/dhatri-patel-portrait-illustration.jpg',
+  /* The square portrait Dhatri chose as her photo on every profile
+     (Instagram, Truelancer, Freelancermap, Google). Listed first wherever a
+     page or the structured data names a photo of her. */
+  photo: '/images/dhatri-patel.jpg',
 }
 
 /* The one description of the business. The home FAQ, the Organization schema and
