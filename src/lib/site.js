@@ -9,7 +9,7 @@ export const SITE_URL = 'https://www.dhatrii.me'
 
 export const GOOGLE_SITE_VERIFICATION = 'v_Wz9FnZe4mZ1Y4I6yH0K_Yt5OOSX-gA0soFBzoJAV4'
 
-export const SITE_TITLE = 'Dhatrii | Digital Solutions & Software Development India'
+export const SITE_TITLE = 'Dhatrii by Dhatri Patel | Web, App & AI Developer in Gujarat'
 
 export const SITE_DESCRIPTION =
   'Dhatrii, run by Dhatri Patel in Gujarat, India, builds websites, apps, ecommerce and custom software, and offers SEO and AI consulting, for clients worldwide.'
